@@ -1,8 +1,9 @@
 {% extends "layouts/main_schools.html" %}
 
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
 
-{% set pageName = "We could not find an eligible qualification" %}
+{% set pageName = "We could not find an eligible UK qualification" %}
 
 {% block pageBeforeContent %}
   {{ govukBackLink({
@@ -16,9 +17,9 @@
   <div class="govuk-grid-column-two-thirds">
 
 
-    <h1 class="govuk-heading-xl">We could not find an eligible qualification</h1>
+    <h1 class="govuk-heading-xl">We could not find an eligible UK qualification</h1>
 
-    <p class="govuk-body">None of the qualifications on your record meet the criteria for this payment.</p>
+    <p class="govuk-body">None of the UK qualifications on your record meet the criteria for this payment.</p>
 
     <p class="govuk-body">To be eligible, you must have one of these:</p>
     <ul class="govuk-list govuk-list--bullet">
@@ -26,8 +27,18 @@
       <li>an undergraduate or postgraduate degree in chemistry, computing, maths or physics</li>
     </ul>
 
+    <h2 class="govuk-heading-m">If you have an international degree</h2>
+
+    <p class="govuk-body">If you think you have a relevant degree from outside the UK, you can upload evidence of it to continue your claim.</p>
+
+    {{ govukButton({
+      text: "Add an international qualification",
+      classes: "govuk-button--secondary",
+      href: "/schools/data_returned_qualifications_international"
+    }) }}
+
     {# Example data: the qualifications on their record, none of which count #}
-    <h2 class="govuk-heading-m">Qualifications we hold for you</h2>
+    <h2 class="govuk-heading-m">UK qualifications we hold for you</h2>
 
     <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Qualification 1</h2>
     <dl class="govuk-summary-list govuk-!-margin-bottom-6">

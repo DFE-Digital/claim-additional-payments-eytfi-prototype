@@ -1,0 +1,110 @@
+{% extends "layouts/main_schools.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
+{% from "govuk/components/date-input/macro.njk" import govukDateInput %}
+
+{% set pageName = "Add an international qualification" %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/schools/data_returned_qualifications_no_match"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Your qualifications</span>
+    <h1 class="govuk-heading-xl">Add an international qualification</h1>
+
+    <p class="govuk-body">Tell us about your degree from outside the UK. You’ll need to upload your certificate so we can check it as part of your claim.</p>
+
+    <form method="post" action="/schools/data_returned_qualifications_international" novalidate>
+
+      {{ govukInput({
+        label: { text: "University or other organisation", classes: "govuk-label--s" },
+        id: "intOrganisation",
+        name: "intOrganisation",
+        value: data['intOrganisation']
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Country", classes: "govuk-label--s" },
+        id: "intCountry",
+        name: "intCountry",
+        classes: "govuk-!-width-two-thirds",
+        value: data['intCountry']
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Qualification or course name", classes: "govuk-label--s" },
+        hint: { text: "For example, Bachelor of Science" },
+        id: "intQualification",
+        name: "intQualification",
+        value: data['intQualification']
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Awarding body (optional)", classes: "govuk-label--s" },
+        hint: { text: "For example, a university or college" },
+        id: "intAwardingBody",
+        name: "intAwardingBody",
+        value: data['intAwardingBody']
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Subject", classes: "govuk-label--s" },
+        hint: { text: "For example, mathematics or physics" },
+        id: "intSubject",
+        name: "intSubject",
+        value: data['intSubject']
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Grade", classes: "govuk-label--s" },
+        id: "intGrade",
+        name: "intGrade",
+        value: data['intGrade']
+      }) }}
+
+      {{ govukDateInput({
+        id: "intAwarded",
+        namePrefix: "intAwarded",
+        fieldset: {
+          legend: { text: "When was this qualification awarded?", classes: "govuk-fieldset__legend--s" }
+        },
+        hint: { text: "For example, 6 2019" },
+        items: [
+          { name: "month", classes: "govuk-input--width-2", value: data['intAwarded-month'] },
+          { name: "year", classes: "govuk-input--width-4", value: data['intAwarded-year'] }
+        ]
+      }) }}
+
+      <h2 class="govuk-heading-m govuk-!-margin-top-8">Upload your certificate</h2>
+
+      <p class="govuk-body">Upload a copy of your degree certificate. If it is not in English, also upload a certified translation.</p>
+
+      {{ govukFileUpload({
+        id: "intCertificate",
+        name: "intCertificate",
+        label: { text: "Upload a file", classes: "govuk-label--s" },
+        hint: { text: "Your file must be a PDF, JPG or PNG and smaller than 10MB" },
+        attributes: { multiple: true }
+      }) }}
+
+      {{ govukButton({
+        text: "Save qualification"
+      }) }}
+
+      <p class="govuk-body"><a class="govuk-link" href="/schools/data_returned_qualifications_no_match">Cancel</a></p>
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

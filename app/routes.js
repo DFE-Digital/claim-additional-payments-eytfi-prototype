@@ -959,7 +959,8 @@ router.get('/schools/data_returned_qualifications_show', (req, res) => {
   res.render('schools/data_returned_qualifications_show', { qualification: schoolsMatchedQualification })
 })
 
-router.post('/schools/data_returned_qualifications_show', (req, res) => {
+// After the qualification step, go to the National Insurance question saved at One Login
+function schoolsQualificationNext (req, res) {
   req.session.data.success = ''
   req.session.data.successText = ''
   if (req.session.data.niQuestion === 'confirm') {
@@ -967,7 +968,35 @@ router.post('/schools/data_returned_qualifications_show', (req, res) => {
     return res.redirect('/schools/hmrc_ni_returned')
   }
   res.redirect('/schools/hmrc_ni')
+}
+
+router.post('/schools/data_returned_qualifications_show', schoolsQualificationNext)
+
+// International degree added with a certificate: the claim continues and DfE checks it
+router.post('/schools/data_returned_qualifications_international', (req, res) => {
+  res.redirect('/schools/data_returned_qualifications_international_uploaded')
 })
+
+// Check the uploaded certificate before carrying on with the claim
+router.post('/schools/data_returned_qualifications_international_uploaded', (req, res) => {
+  if (req.session.data.isCertificateCorrect === 'no') {
+    return res.redirect('/schools/data_returned_qualifications_international')
+  }
+  req.session.data.internationalQualificationAdded = 'yes'
+  req.session.data.certificateUploadedBanner = 'yes'
+  schoolsQualificationNext(req, res)
+})
+
+// NI pages: show the 'certificate uploaded' banner once, straight after the upload
+function schoolsNiPage (view) {
+  return (req, res) => {
+    const certificateUploaded = req.session.data.certificateUploadedBanner === 'yes'
+    req.session.data.certificateUploadedBanner = ''
+    res.render(view, { certificateUploaded })
+  }
+}
+router.get('/schools/hmrc_ni', schoolsNiPage('schools/hmrc_ni'))
+router.get('/schools/hmrc_ni_returned', schoolsNiPage('schools/hmrc_ni_returned'))
 
 router.get('/schools/data_returned_qualifications_match', (req, res) => {
   res.locals.matchError = req.session.matchError

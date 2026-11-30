@@ -1,6 +1,7 @@
 {% extends "layouts/main_schools.html" %}
 
 {% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
 
@@ -10,6 +11,13 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+
+    {% if certificateUploaded %}
+      {{ govukNotificationBanner({
+        type: "success",
+        html: '<h3 class="govuk-notification-banner__heading">Qualification certificate uploaded</h3><p class="govuk-body">We’ll check it as part of your claim.</p>'
+      }) }}
+    {% endif %}
 
    <form action="/schools/hmrc_ni_returned" method="post">
 
