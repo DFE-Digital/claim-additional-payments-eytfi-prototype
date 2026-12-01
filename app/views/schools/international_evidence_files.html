@@ -1,0 +1,64 @@
+{% extends "layouts/main_schools.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{% set pageName = doc.filesTitle %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({ text: "Back", href: doc.uploadBack }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if deletedFile %}
+      {{ govukNotificationBanner({
+        type: "success",
+        html: '<p class="govuk-notification-banner__heading">File named ' + deletedFile + ' has been deleted</p>'
+      }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ doc.caption }}</span>
+    <h1 class="govuk-heading-l">{{ doc.filesTitle }}</h1>
+
+    <h2 class="govuk-heading-m">Files added</h2>
+
+    {% set rows = [] %}
+    {% for file in files %}
+      {% set rows = (rows.push({
+        key: { html: '<a class="govuk-link" href="#">' + file.name + '</a>', classes: "govuk-!-font-weight-regular" },
+        value: { text: file.size },
+        actions: { items: [{
+          href: "/schools/international_evidence/" + doc.key + "/delete/" + loop.index0,
+          text: "Delete",
+          visuallyHiddenText: file.name
+        }] }
+      }), rows) %}
+    {% endfor %}
+
+    {{ govukSummaryList({ rows: rows }) }}
+
+    <form method="post" action="/schools/international_evidence/{{ doc.key }}/files" novalidate>
+      {{ govukRadios({
+        name: "evidenceAnother",
+        classes: "govuk-radios--inline",
+        fieldset: {
+          legend: { text: doc.anotherQuestion, classes: "govuk-fieldset__legend--m" }
+        },
+        hint: { text: doc.anotherHint },
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

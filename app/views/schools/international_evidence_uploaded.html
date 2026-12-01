@@ -1,0 +1,64 @@
+{% extends "layouts/main_schools.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{# Files added, then 'upload another?' (MoJ 'upload files' pattern, upload another example) #}
+{% set pageName = "Evidence of your degree" %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/schools/international_evidence" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if banner %}
+      {{ govukNotificationBanner({
+        type: "success",
+        html: '<p class="govuk-notification-banner__heading">' + banner + '</p>'
+      }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">Evidence of your degree</h1>
+
+    <h2 class="govuk-heading-m">Files added</h2>
+
+    {% set rows = [] %}
+    {% for file in files %}
+      {% set rows = (rows.push({
+        key: { text: "File " + loop.index },
+        value: { html: '<a class="govuk-link" href="#">' + file.name + '</a>, ' + file.size },
+        actions: { items: [{
+          href: "/schools/international_evidence/delete/" + loop.index0,
+          text: "Delete",
+          visuallyHiddenText: "file " + loop.index + ", " + file.name
+        }] }
+      }), rows) %}
+    {% endfor %}
+
+    {{ govukSummaryList({ rows: rows }) }}
+
+    <form method="post" action="/schools/international_evidence/uploaded" novalidate>
+      {{ govukRadios({
+        name: "evidenceAnother",
+        classes: "govuk-radios--inline",
+        fieldset: {
+          legend: { text: "Do you want to upload another file?", classes: "govuk-fieldset__legend--m" }
+        },
+        hint: { text: "Make sure you’ve added your degree certificate and your UK ENIC Statement of Comparability" },
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

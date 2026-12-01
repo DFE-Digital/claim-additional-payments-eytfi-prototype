@@ -1,0 +1,58 @@
+{% extends "layouts/main_schools.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% set pageName = doc.checkTitle %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/schools/international_evidence/" + doc.key + "/upload" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ doc.caption }}</span>
+    <h1 class="govuk-heading-l">{{ doc.checkTitle }}</h1>
+
+    {# The prototype only receives the file name, so the preview is an example document #}
+    <div class="govuk-!-margin-bottom-3" style="border: 1px solid #b1b4b6; padding: 40px 30px; text-align: center; background: #fffdf5;" role="img" aria-label="Preview of {{ pending.name }}">
+      {% if doc.key == "certificate" %}
+        <p class="govuk-body-s govuk-!-margin-bottom-2" style="letter-spacing: 2px; text-transform: uppercase;">{{ data['intOrganisation'] or "University of Toronto" }}</p>
+        <p class="govuk-heading-m govuk-!-margin-bottom-4">Certificate of award</p>
+        <p class="govuk-body govuk-!-margin-bottom-1">This is to certify that</p>
+        <p class="govuk-heading-s govuk-!-margin-bottom-1">Jane Smith</p>
+        <p class="govuk-body govuk-!-margin-bottom-1">has been awarded the degree of</p>
+        <p class="govuk-heading-s govuk-!-margin-bottom-4">{{ data['intQualification'] or "Bachelor of Science" }} in {{ data['intSubject'] or "Mathematics" }}</p>
+        <p class="govuk-body-s govuk-!-margin-bottom-0">{{ (data['intAwarded-month'] + "/" + data['intAwarded-year']) if data['intAwarded-year'] else "June 2019" }}</p>
+      {% else %}
+        <p class="govuk-body-s govuk-!-margin-bottom-2" style="letter-spacing: 2px; text-transform: uppercase;">UK ENIC</p>
+        <p class="govuk-heading-m govuk-!-margin-bottom-4">Statement of Comparability</p>
+        <p class="govuk-body govuk-!-margin-bottom-1">Name: <strong>Jane Smith</strong></p>
+        <p class="govuk-body govuk-!-margin-bottom-1">Qualification: <strong>{{ data['intQualification'] or "Bachelor of Science" }} in {{ data['intSubject'] or "Mathematics" }}</strong></p>
+        <p class="govuk-body govuk-!-margin-bottom-1">Awarded by: <strong>{{ data['intOrganisation'] or "University of Toronto" }}</strong></p>
+        <p class="govuk-body govuk-!-margin-bottom-0">Comparable to: <strong>British Bachelor (Honours) degree</strong></p>
+      {% endif %}
+    </div>
+
+    <p class="govuk-body">{{ pending.name }}, {{ pending.size }}</p>
+
+    <form method="post" action="/schools/international_evidence/{{ doc.key }}/check" novalidate>
+      {{ govukRadios({
+        name: "evidenceCorrect",
+        fieldset: {
+          legend: { text: doc.checkQuestion, classes: "govuk-fieldset__legend--m" }
+        },
+        items: [
+          { value: "yes", text: "Yes, add this file" },
+          { value: "no", text: "No, I want to choose a different file" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

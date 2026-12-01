@@ -974,7 +974,195 @@ router.post('/schools/data_returned_qualifications_show', schoolsQualificationNe
 
 // International degree added with a certificate: the claim continues and DfE checks it
 router.post('/schools/data_returned_qualifications_international', (req, res) => {
-  res.redirect('/schools/data_returned_qualifications_international_uploaded')
+  res.redirect('/schools/international_evidence')
+})
+
+///////
+// SCHOOLS: evidence for an international degree
+// Two documents, each uploaded one file at a time (MoJ 'upload files' pattern):
+// upload -> check the file -> files added (upload another?) -> next document
+///////
+const internationalEvidenceDocs = {
+  certificate: {
+    key: 'certificate',
+    caption: 'Evidence for your international degree',
+    uploadTitle: 'Upload your degree certificate',
+    intro: [
+      'You can upload a scan or photo of your degree certificate.',
+      'If your certificate is not in English, you’ll also need to upload a certified translation. You can add this as another file.'
+    ],
+    uploadHint: 'Your file must be a PDF, JPG or PNG and smaller than 10MB',
+    uploadBack: '/schools/data_returned_qualifications_international',
+    checkTitle: 'Check your degree certificate',
+    checkQuestion: 'Does this file show your name, your degree and the date it was awarded?',
+    filesTitle: 'Your degree certificate',
+    anotherQuestion: 'Do you want to upload another file for your degree certificate?',
+    anotherHint: 'For example, a certified translation or another page of your certificate',
+    exampleName: 'degree-certificate.pdf',
+    next: '/schools/international_evidence/enic/upload'
+  },
+  enic: {
+    key: 'enic',
+    caption: 'Evidence for your international degree',
+    uploadTitle: 'Upload your UK ENIC Statement of Comparability',
+    intro: [
+      'A Statement of Comparability from UK ENIC shows how your degree compares to a UK degree. We need it to check your degree meets the criteria for this payment.'
+    ],
+    detailsTitle: 'If you do not have a Statement of Comparability',
+    detailsHtml: '<p class="govuk-body">You can apply for one on the <a class="govuk-link" href="https://www.enic.org.uk" target="_blank" rel="noreferrer noopener">UK ENIC website (opens in new tab)</a>.</p><p class="govuk-body govuk-!-margin-bottom-0">Once you have it, you can come back and start your claim again.</p>',
+    uploadHint: 'Your file must be a PDF, JPG or PNG and smaller than 10MB',
+    uploadBack: '/schools/international_evidence/certificate/files',
+    checkTitle: 'Check your Statement of Comparability',
+    checkQuestion: 'Does this file show your name, your degree and how it compares to a UK degree?',
+    filesTitle: 'Your UK ENIC Statement of Comparability',
+    anotherQuestion: 'Do you want to upload another file for your Statement of Comparability?',
+    anotherHint: 'For example, another page of your statement',
+    exampleName: 'uk-enic-statement-of-comparability.pdf',
+    next: 'continue'
+  }
+}
+
+function intEvidence (req) {
+  const data = req.session.data
+  if (!data.intEvidence || typeof data.intEvidence !== 'object') data.intEvidence = {}
+  if (!Array.isArray(data.intEvidence.certificate)) data.intEvidence.certificate = []
+  if (!Array.isArray(data.intEvidence.enic)) data.intEvidence.enic = []
+  return data.intEvidence
+}
+
+function takeDeletedBanner (req) {
+  const name = req.session.intEvidenceDeleted
+  delete req.session.intEvidenceDeleted
+  return name
+}
+
+router.get('/schools/international_evidence/:doc/upload', (req, res, next) => {
+  const doc = internationalEvidenceDocs[req.params.doc]
+  if (!doc) return next()
+  res.render('schools/international_evidence_upload', { doc, deletedFile: takeDeletedBanner(req) })
+})
+
+router.post('/schools/international_evidence/:doc/upload', (req, res, next) => {
+  const doc = internationalEvidenceDocs[req.params.doc]
+  if (!doc) return next()
+  // The prototype only gets the file name. Use an example name if none was chosen.
+  const chosen = (req.session.data.evidenceFile || '').toString().split(/[\\/]/).pop()
+  req.session.intEvidencePending = { doc: doc.key, name: chosen || doc.exampleName, size: '2MB' }
+  req.session.data.evidenceFile = ''
+  res.redirect('/schools/international_evidence/' + doc.key + '/check')
+})
+
+router.get('/schools/international_evidence/:doc/check', (req, res, next) => {
+  const doc = internationalEvidenceDocs[req.params.doc]
+  if (!doc) return next()
+  const pending = req.session.intEvidencePending
+  if (!pending || pending.doc !== doc.key) return res.redirect('/schools/international_evidence/' + doc.key + '/upload')
+  res.render('schools/international_evidence_check', { doc, pending })
+})
+
+router.post('/schools/international_evidence/:doc/check', (req, res, next) => {
+  const doc = internationalEvidenceDocs[req.params.doc]
+  if (!doc) return next()
+  const answer = req.session.data.evidenceCorrect
+  req.session.data.evidenceCorrect = ''
+  if (answer !== 'yes') return res.redirect('/schools/international_evidence/' + doc.key + '/upload')
+  const pending = req.session.intEvidencePending
+  if (pending && pending.doc === doc.key) intEvidence(req)[doc.key].push({ name: pending.name, size: pending.size })
+  delete req.session.intEvidencePending
+  res.redirect('/schools/international_evidence/' + doc.key + '/files')
+})
+
+router.get('/schools/international_evidence/:doc/files', (req, res, next) => {
+  const doc = internationalEvidenceDocs[req.params.doc]
+  if (!doc) return next()
+  const files = intEvidence(req)[doc.key]
+  if (!files.length) return res.redirect('/schools/international_evidence/' + doc.key + '/upload')
+  res.render('schools/international_evidence_files', { doc, files, deletedFile: takeDeletedBanner(req) })
+})
+
+router.post('/schools/international_evidence/:doc/files', (req, res, next) => {
+  const doc = internationalEvidenceDocs[req.params.doc]
+  if (!doc) return next()
+  const another = req.session.data.evidenceAnother
+  req.session.data.evidenceAnother = ''
+  if (another === 'yes') return res.redirect('/schools/international_evidence/' + doc.key + '/upload')
+  if (doc.next !== 'continue') return res.redirect(doc.next)
+  // Both documents uploaded: carry on to the National Insurance question
+  req.session.data.internationalQualificationAdded = 'yes'
+  req.session.data.certificateUploadedBanner = 'yes'
+  schoolsQualificationNext(req, res)
+})
+
+// IN THE JOURNEY: one upload page for all degree evidence, one file at a time,
+// then an 'uploaded' page listing files with 'upload another?' (MoJ upload files pattern).
+// The two-document step-by-step pages above are kept as a backup.
+function degreeEvidence (req) {
+  const evidence = intEvidence(req)
+  if (!Array.isArray(evidence.degree)) evidence.degree = []
+  return evidence.degree
+}
+
+function takeEvidenceBanner (req) {
+  const banner = req.session.intEvidenceBanner
+  delete req.session.intEvidenceBanner
+  return banner
+}
+
+router.get('/schools/international_evidence', (req, res) => {
+  res.render('schools/international_evidence', {
+    banner: takeEvidenceBanner(req),
+    hasFiles: degreeEvidence(req).length > 0
+  })
+})
+
+router.post('/schools/international_evidence', (req, res) => {
+  const data = req.session.data
+  // The prototype only gets the file name. Use an example name if none was chosen.
+  const files = degreeEvidence(req)
+  const examples = ['degree-certificate.pdf', 'uk-enic-statement-of-comparability.pdf']
+  const chosen = (data.evidenceFile || '').toString().split(/[\\/]/).pop()
+  files.push({ name: chosen || examples[files.length] || 'evidence-' + (files.length + 1) + '.pdf', size: '2MB' })
+  data.evidenceFile = ''
+  res.redirect('/schools/international_evidence/uploaded')
+})
+
+router.get('/schools/international_evidence/uploaded', (req, res) => {
+  const files = degreeEvidence(req)
+  if (!files.length) return res.redirect('/schools/international_evidence')
+  res.render('schools/international_evidence_uploaded', { files, banner: takeEvidenceBanner(req) })
+})
+
+router.post('/schools/international_evidence/uploaded', (req, res) => {
+  const another = req.session.data.evidenceAnother
+  req.session.data.evidenceAnother = ''
+  if (another === 'yes') return res.redirect('/schools/international_evidence')
+  req.session.data.internationalQualificationAdded = 'yes'
+  req.session.data.certificateUploadedBanner = 'yes'
+  schoolsQualificationNext(req, res)
+})
+
+// Delete: more files left, stay on the uploaded page. None left, back to the upload page.
+router.get('/schools/international_evidence/delete/:index', (req, res) => {
+  const files = degreeEvidence(req)
+  const index = parseInt(req.params.index, 10)
+  if (files[index]) {
+    req.session.intEvidenceBanner = 'File named ' + files[index].name + ' has been deleted'
+    files.splice(index, 1)
+  }
+  res.redirect(files.length ? '/schools/international_evidence/uploaded' : '/schools/international_evidence')
+})
+
+// Delete a file. More files left: stay on the list. None left: back to the upload page.
+router.get('/schools/international_evidence/:doc/delete/:index', (req, res, next) => {
+  const doc = internationalEvidenceDocs[req.params.doc]
+  if (!doc) return next()
+  const files = intEvidence(req)[doc.key]
+  const index = parseInt(req.params.index, 10)
+  if (files[index]) {
+    req.session.intEvidenceDeleted = files[index].name
+    files.splice(index, 1)
+  }
+  res.redirect('/schools/international_evidence/' + doc.key + (files.length ? '/files' : '/upload'))
 })
 
 // Check the uploaded certificate before carrying on with the claim

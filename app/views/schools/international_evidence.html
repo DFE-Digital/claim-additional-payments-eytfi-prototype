@@ -1,0 +1,59 @@
+{% extends "layouts/main_schools.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+
+{# Upload evidence of an international degree, one file at a time (MoJ 'upload files' pattern, default example) #}
+{% set pageName = "Upload evidence of your degree" %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/schools/international_evidence/uploaded" if hasFiles else "/schools/data_returned_qualifications_international" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if banner %}
+      {{ govukNotificationBanner({
+        type: "success",
+        html: '<p class="govuk-notification-banner__heading">' + banner + '</p>'
+      }) }}
+    {% endif %}
+
+    <form method="post" action="/schools/international_evidence" novalidate>
+
+      {% set hintHtml %}
+        <p class="govuk-hint">You need to upload both:</p>
+        <ul class="govuk-list govuk-list--bullet govuk-hint">
+          <li>your degree certificate, and a certified translation if it is not in English</li>
+          <li>your UK ENIC Statement of Comparability, which shows how your degree compares to a UK degree</li>
+        </ul>
+        <p class="govuk-hint govuk-!-margin-bottom-0">You can upload a scanned copy or photo of the original. Upload one file at a time. Your file must be a PDF, JPG or PNG and smaller than 10MB.</p>
+      {% endset %}
+
+      {{ govukFileUpload({
+        id: "evidenceFile",
+        name: "evidenceFile",
+        label: {
+          text: "Upload evidence of your degree",
+          classes: "govuk-label--l",
+          isPageHeading: true
+        },
+        hint: { html: hintHtml }
+      }) }}
+
+      {{ govukDetails({
+        summaryText: "If you do not have a Statement of Comparability",
+        html: '<p class="govuk-body">You can apply for one on the <a class="govuk-link" href="https://www.enic.org.uk" target="_blank" rel="noreferrer noopener">UK ENIC website (opens in new tab)</a>.</p><p class="govuk-body govuk-!-margin-bottom-0">Once you have it, you can come back and start your claim again.</p>'
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}
