@@ -4,13 +4,17 @@
 {% from "govuk/components/button/macro.njk" import govukButton %}
 {% from "govuk/components/input/macro.njk" import govukInput %}
 {% from "govuk/components/date-input/macro.njk" import govukDateInput %}
+{% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
+
+{# The prototype upload flow page sets data.uploadFlow: "single" or "multi" #}
+{% set singleUpload = data['uploadFlow'] != "multi" %}
 
 {% set pageName = "Add an international degree" %}
 
 {% block pageBeforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/schools/data_returned_qualifications_no_match"
+    href: "/schools/prototype_upload_flow"
   }) }}
 {% endblock %}
 
@@ -21,13 +25,17 @@
     <span class="govuk-caption-l">Your qualifications</span>
     <h1 class="govuk-heading-xl">Add an international degree</h1>
 
-    <p class="govuk-body">Tell us about your degree from a university outside the UK.</p>
+    {% if singleUpload %}
+      <p class="govuk-body">Tell us about your degree from a university outside the UK. You’ll need to upload your degree certificate so we can check it as part of your claim.</p>
+    {% else %}
+      <p class="govuk-body">Tell us about your degree from a university outside the UK.</p>
 
-    <p class="govuk-body">On the next pages, you’ll need to upload:</p>
-    <ul class="govuk-list govuk-list--bullet">
-      <li>your degree certificate</li>
-      <li>your UK ENIC Statement of Comparability, which shows how your degree compares to a UK degree</li>
-    </ul>
+      <p class="govuk-body">On the next pages, you’ll need to upload:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>your degree certificate</li>
+        <li>your UK ENIC Statement of Comparability, which shows how your degree compares to a UK degree</li>
+      </ul>
+    {% endif %}
 
     <form method="post" action="/schools/data_returned_qualifications_international" novalidate>
 
@@ -90,8 +98,22 @@
         ]
       }) }}
 
+      {% if singleUpload %}
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">Upload your degree certificate</h2>
+
+        <p class="govuk-body">Upload a copy of your degree certificate. If it is not in English, also upload a certified translation.</p>
+
+        {{ govukFileUpload({
+          id: "intCertificate",
+          name: "intCertificate",
+          label: { text: "Upload a file", classes: "govuk-label--s" },
+          hint: { text: "Your file must be a PDF, JPG or PNG and smaller than 10MB" },
+          attributes: { multiple: true }
+        }) }}
+      {% endif %}
+
       {{ govukButton({
-        text: "Continue"
+        text: "Save and continue" if singleUpload else "Continue"
       }) }}
 
       <p class="govuk-body"><a class="govuk-link" href="/schools/data_returned_qualifications_no_match">Cancel</a></p>

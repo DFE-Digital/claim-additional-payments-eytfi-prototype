@@ -1,0 +1,55 @@
+{% extends "layouts/main_schools.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% set pageName = "Prototype: international degree upload flow" %}
+
+{#
+  Prototype-only page. Users of the real service would not see this.
+  It picks which version of the international degree upload to show.
+#}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/schools/data_returned_qualifications_no_match" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="/schools/prototype_upload_flow">
+
+      <span class="govuk-caption-l">Prototype only</span>
+
+      {{ govukRadios({
+        name: "uploadFlow",
+        fieldset: {
+          legend: {
+            text: "Which upload flow do you want to test?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "Users would not see this page." },
+        items: [
+          {
+            value: "single",
+            text: "Single upload",
+            hint: { text: "Upload the degree certificate at the bottom of the 'Add an international degree' page, then check the file" }
+          },
+          {
+            value: "multi",
+            text: "Multiple uploads",
+            hint: { text: "Upload the degree certificate and UK ENIC Statement of Comparability on separate pages, one file at a time" }
+          }
+        ],
+        value: data['uploadFlow'] or "single"
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

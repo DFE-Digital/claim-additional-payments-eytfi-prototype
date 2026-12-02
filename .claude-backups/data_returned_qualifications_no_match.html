@@ -1,0 +1,79 @@
+{% extends "layouts/main_schools.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set pageName = "We could not find an eligible UK qualification" %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/schools/one-login-continue-to-service"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+
+    <h1 class="govuk-heading-xl">We could not find an eligible UK qualification</h1>
+
+    <p class="govuk-body">None of the UK qualifications on your record meet the criteria for this payment.</p>
+
+    <p class="govuk-body">To be eligible, you must have one of these:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>an initial teacher training (ITT) course specialising in chemistry, computing, maths or physics</li>
+      <li>an undergraduate or postgraduate degree in chemistry, computing, maths or physics</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">If your degree is from outside the UK</h2>
+
+    <p class="govuk-body">Add your degree and upload your degree certificate to continue your claim.</p>
+
+    {{ govukButton({
+      text: "Add an international degree",
+      classes: "govuk-button--secondary",
+      href: "/schools/data_returned_qualifications_international"
+    }) }}
+
+    {# Example data: the qualifications on their record, none of which count #}
+    <h2 class="govuk-heading-m">UK qualifications we hold for you</h2>
+
+    <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Qualification 1</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-6">
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Degree title</dt>
+        <dd class="govuk-summary-list__value">Applied Physics</dd>
+      </div>
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Degree reference number</dt>
+        <dd class="govuk-summary-list__value">D94344</dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-s govuk-!-margin-bottom-2">Qualification 2</h2>
+    <dl class="govuk-summary-list govuk-!-margin-bottom-6">
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Initial teacher training subject</dt>
+        <dd class="govuk-summary-list__value">Physics</dd>
+      </div>
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Initial teacher training subject reference number</dt>
+        <dd class="govuk-summary-list__value">I80348490</dd>
+      </div>
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Date awarded QTS or QTLS</dt>
+        <dd class="govuk-summary-list__value">24 November 2024</dd>
+      </div>
+    </dl>
+
+    <h2 class="govuk-heading-m">If your details are wrong</h2>
+
+    <p class="govuk-body">If you think the qualification details on your record are incorrect, you should raise this with the provider where you completed your ITT course.</p>
+      
+    <p class="govuk-body">Once your record has been updated, you can start a new claim if you have an eligible qualification.</p>
+
+  </div>
+</div>
+{% endblock %}

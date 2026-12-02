@@ -974,7 +974,16 @@ router.post('/schools/data_returned_qualifications_show', schoolsQualificationNe
 
 // International degree added with a certificate: the claim continues and DfE checks it
 router.post('/schools/data_returned_qualifications_international', (req, res) => {
+  // Single upload: certificate was uploaded on this page, so check it next
+  if (req.session.data.uploadFlow !== 'multi') {
+    return res.redirect('/schools/data_returned_qualifications_international_uploaded')
+  }
   res.redirect('/schools/international_evidence')
+})
+
+// Prototype-only: choose the single or multiple upload flow for international degrees
+router.post('/schools/prototype_upload_flow', (req, res) => {
+  res.redirect('/schools/data_returned_qualifications_international')
 })
 
 ///////
@@ -1171,14 +1180,15 @@ router.post('/schools/data_returned_qualifications_international_uploaded', (req
     return res.redirect('/schools/data_returned_qualifications_international')
   }
   req.session.data.internationalQualificationAdded = 'yes'
-  req.session.data.certificateUploadedBanner = 'yes'
+  req.session.data.certificateUploadedBanner = 'single'
   schoolsQualificationNext(req, res)
 })
 
 // NI pages: show the 'certificate uploaded' banner once, straight after the upload
 function schoolsNiPage (view) {
   return (req, res) => {
-    const certificateUploaded = req.session.data.certificateUploadedBanner === 'yes'
+    // 'single' = degree certificate only, 'yes' = multiple upload flow
+    const certificateUploaded = req.session.data.certificateUploadedBanner || ''
     req.session.data.certificateUploadedBanner = ''
     res.render(view, { certificateUploaded })
   }

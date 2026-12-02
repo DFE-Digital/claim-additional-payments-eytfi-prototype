@@ -15,7 +15,7 @@
     {% if certificateUploaded %}
       {{ govukNotificationBanner({
         type: "success",
-        html: '<h3 class="govuk-notification-banner__heading">Evidence for your international degree uploaded</h3><p class="govuk-body">We’ll check your degree certificate and UK ENIC Statement of Comparability as part of your claim.</p>'
+        html: ('<h3 class="govuk-notification-banner__heading">Degree certificate uploaded</h3><p class="govuk-body">We’ll check it as part of your claim.</p>' if certificateUploaded == "single" else '<h3 class="govuk-notification-banner__heading">Evidence for your international degree uploaded</h3><p class="govuk-body">We’ll check your degree certificate and UK ENIC Statement of Comparability as part of your claim.</p>')
       }) }}
     {% endif %}
 

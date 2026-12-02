@@ -1,0 +1,46 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% set pageName = "Do you have a National Insurance number?" %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/schools/data_returned_qualifications_show"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+   
+
+    {% if certificateUploaded %}
+      {{ govukNotificationBanner({
+        type: "success",
+        html: '<h3 class="govuk-notification-banner__heading">Evidence for your international degree uploaded</h3><p class="govuk-body">We’ll check your degree certificate and UK ENIC Statement of Comparability as part of your claim.</p>'
+      }) }}
+    {% endif %}
+
+    <form method="post" action="/schools/hmrc_ni" novalidate>
+      <div class="govuk-form-group">
+        <h1 class="govuk-label-wrapper">
+          <label class="govuk-label govuk-label--l" for="ni">
+            What is your National Insurance number?
+          </label>
+        </h1>
+        <input class="govuk-input" id="ni" name="nationalInsuranceNumber" type="text">
+      </div>
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}
