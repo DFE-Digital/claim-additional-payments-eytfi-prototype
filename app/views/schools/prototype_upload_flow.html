@@ -18,9 +18,13 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    <form method="post" action="/schools/prototype_upload_flow">
+    <div style="border: 5px dashed #ffdd00; background: #fff7bf; padding: 20px 20px 5px; margin-bottom: 30px;">
+      <strong class="govuk-tag govuk-tag--yellow govuk-!-margin-bottom-3">Prototype only</strong>
+      <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-2">This page is not part of the service.</p>
+      <p class="govuk-body">It is here so we can choose which version of the journey to test. Users would not see it.</p>
+    </div>
 
-      <span class="govuk-caption-l">Prototype only</span>
+    <form method="post" action="/schools/prototype_upload_flow">
 
       {{ govukRadios({
         name: "uploadFlow",
@@ -31,7 +35,6 @@
             classes: "govuk-fieldset__legend--l"
           }
         },
-        hint: { text: "Users would not see this page." },
         items: [
           {
             value: "single",
