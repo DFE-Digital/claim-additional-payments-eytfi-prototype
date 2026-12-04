@@ -24,18 +24,25 @@
   <div class="govuk-grid-column-two-thirds">
 
 
-    <h1 class="govuk-heading-xl">Your qualification meets the criteria</h1>
+    <h1 class="govuk-heading-xl">Your qualifications meets the criteria</h1>
 
-    <p class="govuk-body">We’ve checked the qualifications we hold for you. This qualification means you can claim this payment, so you do not need to do anything.</p>
+    <p class="govuk-body">We’ve checked the qualifications we hold for you. These qualification mean you can claim this payment, so you do not need to do anything.</p>
 
     <dl class="govuk-summary-list">
       <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
-        <dt class="govuk-summary-list__key">Type</dt>
-        <dd class="govuk-summary-list__value">{{ "Higher education (degree)" if q.type == "Higher Education" else q.type }}</dd>
+        <dt class="govuk-summary-list__key">QTS award date</dt>
+        <dd class="govuk-summary-list__value">1st January 2026</dd>
+      </div>
+    </dl>
+
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+        <dt class="govuk-summary-list__key">Degree name</dt>
+        <dd class="govuk-summary-list__value">{{ q.subject }}</dd>
       </div>
       <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
-        <dt class="govuk-summary-list__key">Subject</dt>
-        <dd class="govuk-summary-list__value">{{ q.subject }}</dd>
+        <dt class="govuk-summary-list__key">Degree code</dt>
+        <dd class="govuk-summary-list__value">1234</dd>
       </div>
     </dl>
 
