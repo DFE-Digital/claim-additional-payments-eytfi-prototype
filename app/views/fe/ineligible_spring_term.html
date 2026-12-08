@@ -1,0 +1,22 @@
+{% extends "layouts/main_fe.html" %}
+
+{% set provider = data['feSearch'] or "Nottingham College" %}
+{% set pageName = "You are not eligible" %}
+
+{# Shown when a fixed-term or variable hours claimant answers 'No' to
+   'Have you taught at [provider] for the full spring term?' (post-it #17).
+   Previous generic page kept as ineligible_yet.html #}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">You are not eligible</h1>
+
+    <p class="govuk-body">To claim a targeted retention incentive payment on a fixed-term or variable hours contract, you must have taught at {{ provider }} for the full spring term.</p>
+
+    <p class="govuk-body">For more information, check the eligibility criteria for <a class="govuk-link govuk-link--no-visited-state" target="_blank" rel="noreferrer noopener" href="https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-fe-teachers">targeted retention incentive payments for further education teachers (opens in new tab)</a>.</p>
+
+    <p class="govuk-body">If you are unsure your information is correct, you can <a class="govuk-link govuk-link--no-visited-state" href="contract_variable">go back</a> and review your answers. You can also <a class="govuk-link govuk-link--no-visited-state" href="start">start the application again</a>.</p>
+  </div>
+</div>
+{% endblock %}

@@ -5,7 +5,7 @@
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
 
-{% set pageName = "Confirm your details and complete your claim" %}
+{% set pageName = "Check your answers" %}
 
 {% block pageBeforeContent %}
   {{ govukBackLink({
@@ -19,19 +19,19 @@
   
 <div class="govuk-grid-column-two-thirds">
 	<h1 class="govuk-heading-l">
-      Check your answers from your previous claim
+      Check your answers
     </h1>
 	<h2 class="govuk-heading-m">
     Eligibility details
   </h2>
 	<div class="govuk-!-margin-bottom-9">
 		<dl class="govuk-summary-list">
-			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Are you a member of staff with the responsibilities of a teacher?</dt>
+			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Do you currently do all of the following in your job?</dt>
 				<dd class="govuk-summary-list__value">
 					<span style="text-transform: capitalize;">{% if data['staff'] %} {{ data['staff'] }}{% else %} Yes{% endif %}</span>
 				</dd>
 				<dd class="govuk-summary-list__actions">
-					<a class="govuk-link govuk-link--no-visited-state" href="/fe/staff?returnUrl=/fe/check_answers">Change<span class="govuk-visually-hidden"> are you a member of staff with the responsibilities of a teacher?</span></a>
+					<a class="govuk-link govuk-link--no-visited-state" href="/fe/responsibilities?returnUrl=/fe/check_answers">Change<span class="govuk-visually-hidden"> do you currently do all of the following in your job?</span></a>
 				</dd>
 			</div>
 			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Which further education provider directly employs you?</dt>
@@ -41,11 +41,22 @@
 				</dd>
 			</div>
 			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Which academic year did you start your further education (FE) teaching career in England?</dt>
-				<dd class="govuk-summary-list__value">{% if data['startyear'] %} {{ data['startyear'] }}{% else %}  September 2026 to August 2027 {% endif %}</dd>
+				<dd class="govuk-summary-list__value">{% if data['startyear'] %} {{ data['startyear'] }}{% else %}  September 2026 to August 2027 {% endif %}{% if data['startyearFromPrevious'] == 'yes' %}<p class="govuk-hint govuk-!-margin-top-1 govuk-!-margin-bottom-0">From your previous claim, checked with your provider. If this is wrong, email <a class="govuk-link" href="mailto:FE-targeted.retention-incentive@education.gov.uk">FE-targeted.retention-incentive@education.gov.uk</a>.</p>{% endif %}</dd>
 				<dd class="govuk-summary-list__actions">
-          <!-- <a class="govuk-link govuk-link--no-visited-state" href="#">Change<span class="govuk-visually-hidden"> which academic year did you start your further education (fe) teaching career in england?</span></a> -->
+          {# New claimants can change their start year. Returning claimants can't: it was checked with their provider, so they contact us instead #}
+          {% if data['startyearFromPrevious'] != 'yes' %}
+          <a class="govuk-link govuk-link--no-visited-state" href="/fe/start_year_responsibilities?returnUrl=/fe/check_answers">Change<span class="govuk-visually-hidden"> which academic year did you start your further education (FE) teaching career in England?</span></a>
+          {% endif %}
         </dd>
 			</div>
+			{# Parked (out of MVP scope): directly employed in spring term row
+			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Are you directly employed by your provider during the spring academic term?</dt>
+				<dd class="govuk-summary-list__value">{% if data['directlyEmployed'] == 'no' %}No{% else %}Yes{% endif %}</dd>
+				<dd class="govuk-summary-list__actions">
+					<a class="govuk-link govuk-link--no-visited-state" href="/fe/directly_employed?returnUrl=/fe/check_answers">Change<span class="govuk-visually-hidden"> whether you are directly employed during the spring academic term</span></a>
+				</dd>
+			</div>
+			#}
 			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Do you have a teaching qualification?</dt>
 				<dd class="govuk-summary-list__value">
 					<span style="text-transform: capitalize;">{% if data['teaching_qualification'] %} {{ data['teaching_qualification'] }}{% else %} Yes {% endif %}</span>
@@ -62,19 +73,19 @@
 					<a class="govuk-link govuk-link--no-visited-state" href="/fe/contract?returnUrl=/fe/check_answers">Change<span class="govuk-visually-hidden"> what type of contract do you have directly with nottingham college?</span></a>
 				</dd>
 			</div>
-			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">On average, how many hours per week are you timetabled to teach at Nottingham College during the spring term?</dt>
+			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">During the spring term, on average, how many hours per week are you timetabled to teach at Nottingham College?</dt>
 				<dd class="govuk-summary-list__value">{% if data['hours'] %} {{ data['hours'] }}{% else %} 20 hours or more per week {% endif %}</dd>
 				<dd class="govuk-summary-list__actions">
-					<a class="govuk-link govuk-link--no-visited-state" href="/fe/contract_permanent?returnUrl=/fe/check_answers">Change<span class="govuk-visually-hidden"> on average, how many hours per week are you timetabled to teach at nottingham college during the spring term?</span></a>
+					<a class="govuk-link govuk-link--no-visited-state" href="/fe/contract_permanent?returnUrl=/fe/check_answers">Change<span class="govuk-visually-hidden"> during the spring term, on average, how many hours per week are you timetabled to teach at nottingham college?</span></a>
 				</dd>
 			</div>
-			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Do you spend at least half of your timetabled teaching hours teaching students on 16 to 19 study programmes, T Levels or 16 to 19 apprenticeships?</dt>
+			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">During the spring term, do you spend at least half of your timetabled teaching hours teaching 16 to 19 students?</dt>
 				<dd class="govuk-summary-list__value">{% if data['tlevel'] %} {{ data['tlevel'] }}{% else %} Yes {% endif %}</dd>
 				<dd class="govuk-summary-list__actions">
 					<a class="govuk-link govuk-link--no-visited-state" href="/fe/contract_tlevel?returnUrl=/fe/check_answers">Change<span class="govuk-visually-hidden"> do you spend at least half of your timetabled teaching hours teaching students on 16 to 19 study programmes, t levels or 16 to 19 apprenticeships?</span></a>
 				</dd>
 			</div>
-			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Which subject areas do you teach?</dt>
+			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Which subject areas do you teach during the spring term?</dt>
 				<dd class="govuk-summary-list__value">{% if data['subjects'] %} {{ data['subjects'] }}{% else %} Physics {% endif %}</dd>
 				<dd class="govuk-summary-list__actions">
 					<a class="govuk-link govuk-link--no-visited-state" href="/fe/contract_subjects?returnUrl=/fe/check_answers">Change<span class="govuk-visually-hidden"> which subject areas do you teach?</span></a>
@@ -92,10 +103,10 @@
 				</dd>
 			</div>
 			{% endfor %}
-			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Do you spend at least half of your timetabled teaching hours teaching these eligible courses?</dt>
+			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">During the spring term, do you spend at least half of your timetabled teaching hours teaching these eligible courses?</dt>
 				<dd class="govuk-summary-list__value">{% if data['hours_teaching_eligible_subjects'] %} {{ data['hours_teaching_eligible_subjects'] }}{% else %} Yes {% endif %}</dd>
 				<dd class="govuk-summary-list__actions">
-					<a class="govuk-link govuk-link--no-visited-state" href="/fe/contract_subjects_time?returnUrl=/fe/check_answers">Change<span class="govuk-visually-hidden"> do you spend at least half of your timetabled teaching hours teaching these eligible courses?</span></a>
+					<a class="govuk-link govuk-link--no-visited-state" href="/fe/contract_subjects_time?returnUrl=/fe/check_answers">Change<span class="govuk-visually-hidden"> during the spring term, do you spend at least half of your timetabled teaching hours teaching these eligible courses?</span></a>
 				</dd>
 			</div>
 			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Are you meeting the performance eligibility criteria?</dt>
@@ -108,6 +119,9 @@
 		</dl>
 	</div>
 	<p class="govuk-body">By selecting continue you are confirming that, to the best of your knowledge, the details you are providing are correct.</p>
+	{% if data['startyearFromPrevious'] != 'yes' %}
+	<p class="govuk-body">This includes that your FE teaching career start year is the first academic year you did all of the teaching responsibilities listed.</p>
+	{% endif %}
 	
   
   <form action="accept-payment.html" method="get">

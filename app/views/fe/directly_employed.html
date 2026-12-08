@@ -1,0 +1,57 @@
+{% extends "layouts/main_fe.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% set provider = data['feSearch'] or "Nottingham College" %}
+{% set pageName = "Are you directly employed by " + provider + " during the spring academic term?" %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/fe/fe_search" if data['flowVersion'] == 'v2' else ("/fe/prototype-returning-claimant" if data['startyearFromPrevious'] == 'yes' else "/fe/academic_year_old")
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="/fe/directly_employed">
+
+      {% set hintHtml %}
+        <p class="govuk-hint">You must be directly employed by the provider during the spring academic term. You are not eligible if you are employed:</p>
+        <ul class="govuk-list govuk-list--bullet govuk-hint">
+          <li>through a subsidiary</li>
+          <li>through an agency</li>
+          <li>as a contractor</li>
+          <li>by an organisation that is subcontracting with an eligible FE provider</li>
+        </ul>
+      {% endset %}
+
+      {{ govukRadios({
+        name: "directlyEmployed",
+        classes: "govuk-radios--inline",
+        fieldset: {
+          legend: {
+            text: "Are you directly employed by " + provider + " during the spring academic term?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { html: hintHtml },
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No" }
+        ],
+        value: data['directlyEmployed']
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

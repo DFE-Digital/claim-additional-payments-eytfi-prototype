@@ -5,12 +5,12 @@
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
 
-{% set pageName = "Confirm your details and complete your claim" %}
+{% set pageName = "How is your gender recorded on your employer’s payroll system?" %}
 
 {% block pageBeforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/bank-details"
+    href: "/fe/check_answers_bank"
   }) }}
 {% endblock %}
 
@@ -19,6 +19,7 @@
   
   <div class="govuk-grid-column-two-thirds">
    
+    {% set payrollGender = (data['claim'] or {})['payroll_gender'] %}
     <form action="check_answers_personal" accept-charset="UTF-8" method="post">
       <div class="govuk-form-group">
         <fieldset class="govuk-fieldset" aria-describedby="claim-payroll-gender-hint">
@@ -27,16 +28,16 @@
           <div class="govuk-hint" id="claim-payroll-gender-hint">We need this information to match HMRC’s records to make tax contributions for you. If you’re not sure, contact your Payroll team.</div>
           <div class="govuk-radios" data-module="govuk-radios" data-govuk-radios-init="">
             <div class="govuk-radios__item">
-              <input id="claim-payroll-gender-female-field" class="govuk-radios__input" type="radio" value="female" name="claim[payroll_gender]">
+              <input id="claim-payroll-gender-female-field" class="govuk-radios__input" type="radio" value="female" name="claim[payroll_gender]"{% if payrollGender == 'female' %} checked{% endif %}>
               <label for="claim-payroll-gender-female-field" class="govuk-label govuk-radios__label">Female</label>
             </div>
             <div class="govuk-radios__item">
-              <input id="claim-payroll-gender-male-field" class="govuk-radios__input" type="radio" value="male" name="claim[payroll_gender]">
+              <input id="claim-payroll-gender-male-field" class="govuk-radios__input" type="radio" value="male" name="claim[payroll_gender]"{% if payrollGender == 'male' %} checked{% endif %}>
               <label for="claim-payroll-gender-male-field" class="govuk-label govuk-radios__label">Male</label>
             </div>
             <div class="govuk-radios__divider">or</div>
             <div class="govuk-radios__item">
-              <input id="claim-payroll-gender-dont-know-field" class="govuk-radios__input" type="radio" value="dont_know" name="claim[payroll_gender]">
+              <input id="claim-payroll-gender-dont-know-field" class="govuk-radios__input" type="radio" value="dont_know" name="claim[payroll_gender]"{% if payrollGender == 'dont_know' %} checked{% endif %}>
               <label for="claim-payroll-gender-dont-know-field" class="govuk-label govuk-radios__label">I don’t know</label>
             </div>
           </div>

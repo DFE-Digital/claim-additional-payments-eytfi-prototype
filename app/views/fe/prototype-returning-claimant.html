@@ -1,0 +1,68 @@
+{% extends "layouts/main_fe.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/select/macro.njk" import govukSelect %}
+
+{% set pageName = "Prototype only: new or returning claimant" %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/fe/responsibilities" if data['flowVersion'] == 'v2' else "/fe/fe_search"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div style="border: 5px dashed #ffdd00; background: #fff7bf; padding: 20px 20px 5px; margin-bottom: 30px;">
+      <strong class="govuk-tag govuk-tag--yellow govuk-!-margin-bottom-3">Prototype only</strong>
+      <p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-2">This page is not part of the service.</p>
+      <p class="govuk-body">In the live service, we'll know whether someone is a returning claimant from their <strong>GOV.UK One Login</strong>. Their One Login account is linked to their previous claim, so we can bring back the FE teaching start year that was checked and agreed with their provider in the 2025 to 2026 claim. Users would not see this page.</p>
+      <p class="govuk-body">Returning claimants skip the start year question. Their saved start year is shown on the check answers page.</p>
+    </div>
+
+    <form method="post" action="/fe/prototype-returning-claimant">
+
+      {% set returningHtml %}
+        {{ govukSelect({
+          id: "previousStartYear",
+          name: "previousStartYear",
+          label: { text: "Start year saved from their previous claim" },
+          items: [
+            { value: "September 2025 to August 2026", text: "September 2025 to August 2026" },
+            { value: "September 2024 to August 2025", text: "September 2024 to August 2025" },
+            { value: "September 2023 to August 2024", text: "September 2023 to August 2024", selected: not data['previousStartYear'] },
+            { value: "September 2022 to August 2023", text: "September 2022 to August 2023" }
+          ],
+          value: data['previousStartYear']
+        }) }}
+      {% endset %}
+
+      {% set defaultType = data['claimantType'] or ('returning' if data['oneLoginJourney'] == 'previous' else 'new') %}
+
+      {{ govukRadios({
+        name: "claimantType",
+        fieldset: {
+          legend: {
+            text: "Is this a new or returning claimant?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          { value: "new", text: "New claimant", hint: { text: "Shows the start year question" } },
+          { value: "returning", text: "Returning claimant", hint: { text: "Skips the start year question and uses the year saved in One Login from their previous claim" }, conditional: { html: returningHtml } }
+        ],
+        value: defaultType
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

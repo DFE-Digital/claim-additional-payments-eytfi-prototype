@@ -11,7 +11,7 @@
 #}
 
 {% set single = (subjects | length) == 1 %}
-{% set heading = ("Which " + (subjects[0].name | lower) + " courses do you teach?") if single else "Which courses do you teach?" %}
+{% set heading = ("Which " + (subjects[0].name | lower) + " courses do you teach during the spring term?") if single else "Which courses do you teach during the spring term?" %}
 {% set pageName = heading %}
 
 {% block pageBeforeContent %}

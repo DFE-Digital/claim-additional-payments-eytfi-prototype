@@ -1,0 +1,41 @@
+{% extends "layouts/main_fe.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+
+{% set pageName = "Which of the following do you currently do in your job?" %}
+
+{# Version 2 of the staff question (checkboxes). All 3 must be selected to continue.
+   The earlier yes/no version is kept in responsibilities_yesno_version.html #}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="/fe/responsibilities">
+
+      {{ govukCheckboxes({
+        name: "responsibilities",
+        fieldset: {
+          legend: {
+            text: "Which of the following do you currently do in your job?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "Select all that apply." },
+        items: [
+          { value: "teaching", text: "Independently teach timetabled guided learning hours to classes of students" },
+          { value: "planning", text: "Plan and prepare lessons for classes of students" },
+          { value: "assessing", text: "Assess learning and report on progress for classes of students" },
+          { divider: "or" },
+          { value: "none", text: "I do not do any of these", behaviour: "exclusive" }
+        ],
+        values: data['responsibilities']
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

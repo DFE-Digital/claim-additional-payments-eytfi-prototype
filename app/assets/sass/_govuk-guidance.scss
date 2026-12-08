@@ -89,3 +89,21 @@
 // Lists in guidance body use the GOV.UK Frontend bullet list class.
 // Stop the govspeak list margin adding a second indent on top of it.
 .govspeak .govuk-list--bullet, .gem-c-govspeak .govuk-list--bullet{margin-left: 0; padding-left: 20px;}
+
+// Related content sidebar, "Explore the topic" footer, attachment links and
+// back to contents link (copied from GOV.UK, December 2026)
+.gem-c-related-navigation { border-top: 2px solid #1d70b8; margin-bottom: 60px; color: var(--govuk-text-colour, #0b0c0c); }
+.gem-c-related-navigation__main-heading { margin-top: 15px; margin-bottom: 10px; font-family: "GDS Transport", arial, sans-serif; font-weight: 700; font-size: 1.1875rem; line-height: 1.31579; }
+.gem-c-related-navigation__sub-heading { border-top: 1px solid var(--govuk-border-colour, #cecece); margin: 0; padding-top: 15px; font-family: "GDS Transport", arial, sans-serif; font-weight: 400; font-size: 1rem; line-height: 1.25; }
+.gem-c-related-navigation__main-heading + .gem-c-related-navigation__sub-heading { border-top: 0; padding-top: 0; }
+.gem-c-related-navigation__sub-heading--footer { border-top: 0; padding-top: 0; margin-top: 15px; margin-bottom: 10px; font-weight: 700; font-size: 1.1875rem; line-height: 1.31579; }
+.gem-c-related-navigation__nav-section { margin-bottom: 30px; }
+.gem-c-related-navigation__link-list { padding: 0; margin: 0 0 1.25em; list-style: none; }
+.gem-c-related-navigation__link { list-style-type: none; margin-top: 15px; font-family: "GDS Transport", arial, sans-serif; font-weight: 400; font-size: 1rem; line-height: 1.45; }
+@media (min-width: 40.0625em) { .gem-c-related-navigation__link { line-height: 1.28; } }
+.gem-c-related-navigation__section-link { font-weight: bold; }
+.gem-c-attachment-link__attribute { white-space: nowrap; }
+.gem-c-attachment-link__abbr { text-decoration: none; cursor: help; }
+.gem-c-back-to-top-link { display: inline-block; margin-bottom: 10px; }
+.gem-c-back-to-top-link__icon { float: left; margin-right: 0.3em; width: 0.8em; height: 0.968em; }
+.gem-c-contents-list-with-body__link-wrapper { padding-bottom: 10px; }

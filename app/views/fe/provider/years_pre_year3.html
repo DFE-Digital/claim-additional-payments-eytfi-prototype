@@ -1,0 +1,98 @@
+{% extends "layouts/main_fe_provider.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+
+{% set pageName = "Confirm your details and complete your claim" %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: returnUrl or "/fe/provider/role"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  
+  
+  <div class="govuk-grid-column-two-thirds"> 
+    <span class="govuk-caption-xl">
+      Review claim - CKZ3UN9K
+      <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+    </span>
+      <h1 class="govuk-heading-xl">
+      {{ claimantName }}
+    </h1>
+      <details class="govuk-details">
+        <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Claim details</span></summary>
+        <div class="govuk-details__text">
+          <dl class="govuk-summary-list govuk-!-margin-bottom-0">
+            <div class="govuk-summary-list__row govuk-summary-list__row--no-actions"><dt class="govuk-summary-list__key">Date submitted</dt>
+              <dd class="govuk-summary-list__value">9 October 2026</dd>
+            </div>
+            <div class="govuk-summary-list__row govuk-summary-list__row--no-actions"><dt class="govuk-summary-list__key">Due date</dt>
+              <dd class="govuk-summary-list__value">30 October 2026</dd>
+            </div>
+          </dl>
+        </div>
+      </details>
+      <form action="qualification" method="post">
+        <h2 class="govuk-heading-m">
+            Role and experience
+          </h2>
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">{{ claimantName }} has indicated that they began their FE teaching career in England during academic year September 2026 to August 2027. Please confirm the academic year in which {{ claimantName }} started their FE teaching career in England.</legend>
+            <div class="govuk-radios" data-module="govuk-radios" data-govuk-radios-init="">
+              <div class="govuk-radios__item">
+                <input id="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-2026-field" class="govuk-radios__input" type="radio" value="September 2026 to August 2027" name="further_education_payments_providers_claims_verification_in_first_five_years_form[provider_verification_teaching_start_year]" {% if (data['further_education_payments_providers_claims_verification_in_first_five_years_form'] or {})['provider_verification_teaching_start_year'] == 'September 2026 to August 2027' %}checked{% endif %}>
+                <label for="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-2026-field" class="govuk-label govuk-radios__label">September 2026 to August 2027</label>
+              </div>
+              <div class="govuk-radios__item">
+                <input id="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-2025-field" class="govuk-radios__input" type="radio" value="September 2025 to August 2026" name="further_education_payments_providers_claims_verification_in_first_five_years_form[provider_verification_teaching_start_year]" {% if (data['further_education_payments_providers_claims_verification_in_first_five_years_form'] or {})['provider_verification_teaching_start_year'] == 'September 2025 to August 2026' %}checked{% endif %}>
+                <label for="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-2025-field" class="govuk-label govuk-radios__label">September 2025 to August 2026</label>
+              </div>
+              <div class="govuk-radios__item">
+                <input id="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-2024-field" class="govuk-radios__input" type="radio" value="September 2024 to August 2025" name="further_education_payments_providers_claims_verification_in_first_five_years_form[provider_verification_teaching_start_year]" {% if (data['further_education_payments_providers_claims_verification_in_first_five_years_form'] or {})['provider_verification_teaching_start_year'] == 'September 2024 to August 2025' %}checked{% endif %}>
+                <label for="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-2024-field" class="govuk-label govuk-radios__label">September 2024 to August 2025</label>
+              </div>
+              <div class="govuk-radios__item">
+                <input id="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-2023-field" class="govuk-radios__input" type="radio" value="September 2023 to August 2024" name="further_education_payments_providers_claims_verification_in_first_five_years_form[provider_verification_teaching_start_year]" {% if (data['further_education_payments_providers_claims_verification_in_first_five_years_form'] or {})['provider_verification_teaching_start_year'] == 'September 2023 to August 2024' %}checked{% endif %}>
+                <label for="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-2023-field" class="govuk-label govuk-radios__label">September 2023 to August 2024</label>
+              </div>
+              <div class="govuk-radios__item">
+                <input id="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-2022-field" class="govuk-radios__input" type="radio" value="September 2022 to August 2023" name="further_education_payments_providers_claims_verification_in_first_five_years_form[provider_verification_teaching_start_year]" {% if (data['further_education_payments_providers_claims_verification_in_first_five_years_form'] or {})['provider_verification_teaching_start_year'] == 'September 2022 to August 2023' %}checked{% endif %}>
+                <label for="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-2022-field" class="govuk-label govuk-radios__label">September 2022 to August 2023</label>
+              </div>
+              <div class="govuk-radios__item">
+                <input id="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-pre-2022-field" class="govuk-radios__input" type="radio" value="Before September 2022" name="further_education_payments_providers_claims_verification_in_first_five_years_form[provider_verification_teaching_start_year]" {% if (data['further_education_payments_providers_claims_verification_in_first_five_years_form'] or {})['provider_verification_teaching_start_year'] == 'Before September 2022' %}checked{% endif %}>
+                <label for="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-pre-2022-field" class="govuk-label govuk-radios__label">Before September 2022</label>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+        <details class="govuk-details">
+          <summary class="govuk-details__summary"><span class="govuk-details__summary-text">What counts torwards the first 5 years of a further education (FE) teaching career</span></summary>
+          <div class="govuk-details__text">
+            <p class="govuk-body"> This is the first academic year the teacher took on FE teaching responsibilities in England. We define this as the academic year when the teacher took on the following teaching responsibilities at a post-16 education provider in England: </p>
+            <ul class="govuk-list govuk-list--bullet">
+              <li>independently teaching timetabled guided learning hours to classes of students</li>
+              <li>planning and preparing lessons for classes of students</li>
+              <li>assessing learning and reporting on progress for classes of students</li>
+            </ul>
+          </div>
+        </details>
+        <button type="submit" formnovalidate="formnovalidate" class="govuk-button" data-module="govuk-button" data-prevent-double-click="true" data-govuk-button-init="">Continue</button>
+        <button type="submit" formnovalidate="formnovalidate" class="govuk-button govuk-button--secondary govuk-!-margin-left-2" data-module="govuk-button" data-prevent-double-click="true" name="save_and_exit" value="true" data-govuk-button-init="">Save and come back later</button>
+      </form>
+    </div>
+
+
+
+
+
+</div>
+{% endblock %}

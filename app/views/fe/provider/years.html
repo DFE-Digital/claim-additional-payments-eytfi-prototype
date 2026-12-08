@@ -46,6 +46,15 @@
         <div class="govuk-form-group">
           <fieldset class="govuk-fieldset">
             <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">{{ claimantName }} has indicated that they began their FE teaching career in England during academic year September 2026 to August 2027. Please confirm the academic year in which {{ claimantName }} started their FE teaching career in England.</legend>
+            <div class="govuk-hint">
+              <p class="govuk-hint">Their start year is the first academic year they did all of the following at a post-16-only education provider in England:</p>
+              <ul class="govuk-list govuk-list--bullet govuk-hint">
+                <li>independently teaching timetabled guided learning hours to classes of students</li>
+                <li>planning and preparing lessons for classes of students</li>
+                <li>assessing learning and reporting on progress for classes of students</li>
+              </ul>
+              <p class="govuk-hint govuk-!-margin-bottom-0">This includes years when they were employed through an agency or taught at a non-statutory education provider.</p>
+            </div>
             <div class="govuk-radios" data-module="govuk-radios" data-govuk-radios-init="">
               <div class="govuk-radios__item">
                 <input id="further-education-payments-providers-claims-verification-in-first-five-years-form-provider-verification-teaching-start-year-2026-field" class="govuk-radios__input" type="radio" value="September 2026 to August 2027" name="further_education_payments_providers_claims_verification_in_first_five_years_form[provider_verification_teaching_start_year]" {% if (data['further_education_payments_providers_claims_verification_in_first_five_years_form'] or {})['provider_verification_teaching_start_year'] == 'September 2026 to August 2027' %}checked{% endif %}>
@@ -74,17 +83,6 @@
             </div>
           </fieldset>
         </div>
-        <details class="govuk-details">
-          <summary class="govuk-details__summary"><span class="govuk-details__summary-text">What counts torwards the first 5 years of a further education (FE) teaching career</span></summary>
-          <div class="govuk-details__text">
-            <p class="govuk-body"> This is the first academic year the teacher took on FE teaching responsibilities in England. We define this as the academic year when the teacher took on the following teaching responsibilities at a post-16 education provider in England: </p>
-            <ul class="govuk-list govuk-list--bullet">
-              <li>independently teaching timetabled guided learning hours to classes of students</li>
-              <li>planning and preparing lessons for classes of students</li>
-              <li>assessing learning and reporting on progress for classes of students</li>
-            </ul>
-          </div>
-        </details>
         <button type="submit" formnovalidate="formnovalidate" class="govuk-button" data-module="govuk-button" data-prevent-double-click="true" data-govuk-button-init="">Continue</button>
         <button type="submit" formnovalidate="formnovalidate" class="govuk-button govuk-button--secondary govuk-!-margin-left-2" data-module="govuk-button" data-prevent-double-click="true" name="save_and_exit" value="true" data-govuk-button-init="">Save and come back later</button>
       </form>

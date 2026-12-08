@@ -1,0 +1,45 @@
+{% extends "layouts/main_fe.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% set pageName = "Do you currently do all of the following in your job?" %}
+
+{# Version 2 of the staff question (yes/no + example): paired with the start year question that follows it.
+   Checkbox version kept in responsibilities_checkbox_version.html #}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="/fe/responsibilities">
+
+      <h1 class="govuk-heading-l">Do you currently do all of the following in your job?</h1>
+
+      <ul class="govuk-list govuk-list--bullet">
+        <li>independently teach timetabled guided learning hours to classes of students</li>
+        <li>plan and prepare lessons for classes of students</li>
+        <li>assess learning and report on progress for classes of students</li>
+      </ul>
+      <p class="govuk-body">For example, if you're a lecturer who teaches your own timetabled classes, plans your lessons, and marks and reports on your students' work.</p>
+
+      {{ govukRadios({
+        name: "staff",
+        fieldset: {
+          legend: {
+            text: "Do you currently do all of the following in your job?",
+            classes: "govuk-visually-hidden"
+          }
+        },
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No" }
+        ],
+        value: data['staff']
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

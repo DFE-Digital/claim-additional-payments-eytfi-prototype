@@ -1,16 +1,15 @@
-{% extends "layouts/main_schools.html" %}
+{% extends "layouts/main_fe.html" %}
 
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
-{% from "govuk/components/panel/macro.njk" import govukPanel %}
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
 
-{% set pageName = "Accept payment" %}
+{% set pageName = "You may be eligible for a targeted retention incentive payment of up to £6,000" %}
 
 {% block pageBeforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/confirm-eligibility"
+    href: "javascript:history.back()"
   }) }}
 {% endblock %}
 
@@ -39,16 +38,20 @@
 
     {% endif %}
 
-    <h1 class="govuk-heading-l">You may be eligible for a recognition payment of up to £4,500</h1>
+      <h1 class="govuk-heading-l">You may be eligible for a targeted retention incentive payment of up to £6,000</h1>
+      
+      <div class="govuk-body"> If you teach at a further education provider with a higher proportion of disadvantaged students, you’ll receive a higher payment. This is based on the proportion of 16 to 19 students who attract <a class="govuk-link" href="https://www.gov.uk/guidance/16-to-19-funding-how-it-works">disadvantage funding</a>. </div>
+      <div class="govuk-body"> In the guidance on <a class="govuk-link govuk-link--no-visited-state" href="https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-fe-teachers">targeted retention incentive payments for FE teachers</a>, you can find: </div>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>why you’re eligible</li>
+        <li>the list of eligible FE providers</li>
+        <li>the payment values</li>
+      </ul>
+
+      <h2 class="govuk-heading-m">Before you continue your claim</h2>
 
     <p class="govuk-body">
-      We've confirmed your identity and that you have an eligible qualification. We still need to review your employment evidence before we can make a decision.
-    </p>
-
-    <h2 class="govuk-heading-m">Before you continue your claim</h2>
-
-    <p class="govuk-body">
-      The payment may affect your finances. You should check how it could impact you before you decide whether to accept it. While the payment is £4,500, the amount paid into your account may be lower if you need to pay tax or repay your student loan. 
+      The payment may affect your finances. You should check how it could impact you before you decide whether to accept it. While the payment is up to £6,000, the amount paid into your account may be lower if you need to pay tax or repay your student loan. 
     </p>
 
     <h3 class="govuk-heading-s">Student loan deductions</h3>

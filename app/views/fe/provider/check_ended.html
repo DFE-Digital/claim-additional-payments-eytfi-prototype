@@ -1,0 +1,72 @@
+{% extends "layouts/main_fe_provider.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+
+{# Year 3 proposed changes, item 8: if the provider says the claimant is not a teacher,
+   or has no direct contract, the claim fails and no other questions are asked. #}
+
+{% set roleAnswer = (data['further_education_payments_providers_claims_verification_teaching_responsibilities_form'] or {})['provider_verification_teaching_responsibilities'] %}
+{% set contractAnswer = (data['further_education_payments_providers_claims_verification_contract_type_form'] or {})['provider_verification_contract_type'] %}
+{% set endedOnRole = roleAnswer == 'No' %}
+{% set pageName = "Check your answer and submit" %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/fe/provider/role" if endedOnRole else "/fe/provider/contract"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-three-quarters">
+    <span class="govuk-caption-xl">{{ claimantName }}</span>
+    <h1 class="govuk-heading-l">Claim reference: CKZ3UN9K</h1>
+
+    <div class="govuk-inset-text">
+      {% if endedOnRole %}
+        You've told us {{ claimantName }} is not a member of staff with the responsibilities of a teacher.
+      {% else %}
+        You've told us {{ claimantName }} did not have a direct contract of employment with Nottingham College during the spring term.
+      {% endif %}
+      This means they're not eligible, so you do not need to answer any more questions. The claim will be rejected when you submit.
+    </div>
+
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">{{ "Role and experience" if endedOnRole else "Type of contract" }}</h2>
+      </div>
+      <div class="govuk-summary-card__content">
+        <dl class="govuk-summary-list">
+          {% if endedOnRole %}
+          <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Teaching responsibilities</dt>
+            <dd class="govuk-summary-list__value">No</dd>
+            <dd class="govuk-summary-list__actions"><a class="govuk-link govuk-link--no-visited-state" href="/fe/provider/role">Change<span class="govuk-visually-hidden"> teaching responsibilities</span></a></dd>
+          </div>
+          {% else %}
+          <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Contract type</dt>
+            <dd class="govuk-summary-list__value">{{ contractAnswer }}</dd>
+            <dd class="govuk-summary-list__actions"><a class="govuk-link govuk-link--no-visited-state" href="/fe/provider/contract">Change<span class="govuk-visually-hidden"> contract type</span></a></dd>
+          </div>
+          {% endif %}
+        </dl>
+      </div>
+    </div>
+
+    <form action="verified_claims?success=yes&name={{ claimantName | urlencode }}" accept-charset="UTF-8" method="post">
+      <div class="govuk-form-group">
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">Declaration</legend>
+          <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+            <div class="govuk-checkboxes__item">
+              <input id="ended-declaration" class="govuk-checkboxes__input" type="checkbox" value="1" name="further_education_payments_providers_claims_verification_check_answers_form[provider_verification_declaration]">
+              <label for="ended-declaration" class="govuk-label govuk-checkboxes__label">Check to make sure your answer is accurate to the best of your knowledge. This claim will be rejected based on your answer.</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <button type="submit" class="govuk-button" data-module="govuk-button" data-prevent-double-click="true">Submit</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

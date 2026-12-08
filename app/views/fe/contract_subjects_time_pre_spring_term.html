@@ -1,0 +1,57 @@
+{% extends "layouts/main_fe.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% set pageName = "Do you spend at least half of your timetabled teaching hours teaching these eligible courses?" %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/fe/contract_subjects_courses"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    
+    <form method="post">
+      
+      <fieldset class="govuk-fieldset govuk-!-margin-bottom-5" aria-describedby="claim-hours-teaching-eligible-subjects-hint">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+          <h1 class="govuk-fieldset__heading">Do you spend at least half of your timetabled teaching hours teaching these eligible courses?</h1>
+        </legend>
+        <div class="govuk-hint" id="claim-hours-teaching-eligible-subjects-hint">
+          <p class="govuk-body"> At least half of your timetabled teaching hours must be spent teaching students in the following courses: </p>
+          <ul class="govuk-list govuk-list--bullet">
+            {% for subject in feSelectedSubjects %}
+              {% for course in subject.answerText %}
+                {% if subject.answers[loop.index0] != "none" %}<li>{{ course }}</li>{% endif %}
+              {% endfor %}
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="govuk-radios" data-module="govuk-radios" data-govuk-radios-init="">
+          <div class="govuk-radios__item">
+            <input id="claim-hours-teaching-eligible-subjects-true-field" class="govuk-radios__input" type="radio" value="Yes" name="hours_teaching_eligible_subjects" {% if data.hours_teaching_eligible_subjects == "Yes" %}checked{% endif %}>
+            <label for="claim-hours-teaching-eligible-subjects-true-field" class="govuk-label govuk-radios__label">Yes</label>
+          </div>
+          <div class="govuk-radios__item">
+            <input id="claim-hours-teaching-eligible-subjects-field" class="govuk-radios__input" type="radio" value="No" name="hours_teaching_eligible_subjects" {% if data.hours_teaching_eligible_subjects == "No" %}checked{% endif %}>
+            <label for="claim-hours-teaching-eligible-subjects-field" class="govuk-label govuk-radios__label">No</label>
+          </div>
+        </div>
+      </fieldset>
+  
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

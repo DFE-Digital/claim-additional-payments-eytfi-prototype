@@ -1,0 +1,113 @@
+{% extends "layouts/main_fe_provider.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+
+{% set pageName = "Confirm your details and complete your claim" %}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: returnUrl or "/fe/provider/performance"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  
+  
+  <div class="govuk-grid-column-two-thirds"> 
+    <span class="govuk-caption-xl">
+      Review claim - CKZ3UN9K
+      <strong class="govuk-tag govuk-tag--blue">In progress</strong>
+    </span>
+      <h1 class="govuk-heading-xl">
+      {{ claimantName }}
+    </h1>
+      <details class="govuk-details">
+        <summary class="govuk-details__summary"><span class="govuk-details__summary-text">Claim details</span></summary>
+        <div class="govuk-details__text">
+          <dl class="govuk-summary-list govuk-!-margin-bottom-0">
+            <div class="govuk-summary-list__row govuk-summary-list__row--no-actions"><dt class="govuk-summary-list__key">Date submitted</dt>
+              <dd class="govuk-summary-list__value">9 October 2026</dd>
+            </div>
+            <div class="govuk-summary-list__row govuk-summary-list__row--no-actions"><dt class="govuk-summary-list__key">Due date</dt>
+              <dd class="govuk-summary-list__value">30 October 2026</dd>
+            </div>
+          </dl>
+        </div>
+      </details>
+      {# CONCEPT: confirm the claimant's answer instead of answering from scratch.
+         Shows the claimant's answer for this claim, or an example answer if there is none. #}
+      <form action="/fe/provider/hours_confirm" accept-charset="UTF-8" method="post" novalidate>
+        <h2 class="govuk-heading-m">Contracted hours</h2>
+
+        <p class="govuk-body">{{ claimantName }} told us how many hours per week they were timetabled to teach during the spring term.</p>
+
+        <dl class="govuk-summary-list">
+          <div class="govuk-summary-list__row govuk-summary-list__row--no-actions">
+            <dt class="govuk-summary-list__key">{{ claimantName }}’s answer on contracted hours</dt>
+            <dd class="govuk-summary-list__value">{{ claimantOriginalAnswers.hours or "12 or more hours per week, but fewer than 20" }}</dd>
+          </div>
+        </dl>
+
+        <div class="govuk-form-group">
+          <fieldset class="govuk-fieldset" aria-describedby="hours-correct-hint">
+            <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Is {{ claimantName }}’s answer correct?</legend>
+            <div id="hours-correct-hint" class="govuk-hint">Check this against your records for the spring term.</div>
+            <div class="govuk-radios" data-module="govuk-radios">
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="hours-correct" name="hoursCorrect" type="radio" value="yes" {% if data['hoursCorrect'] == 'yes' %}checked{% endif %}>
+                <label class="govuk-label govuk-radios__label" for="hours-correct">Yes</label>
+              </div>
+              <div class="govuk-radios__item">
+                <input class="govuk-radios__input" id="hours-correct-no" name="hoursCorrect" type="radio" value="no" data-aria-controls="conditional-hours-correct-no" {% if data['hoursCorrect'] == 'no' %}checked{% endif %}>
+                <label class="govuk-label govuk-radios__label" for="hours-correct-no">No</label>
+              </div>
+              <div class="govuk-radios__conditional govuk-radios__conditional--hidden" id="conditional-hours-correct-no">
+                <div class="govuk-form-group">
+                  <fieldset class="govuk-fieldset">
+                    <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">On average, how many hours per week was {{ claimantName }} timetabled to teach at Nottingham College during the spring term?</legend>
+                    <div class="govuk-radios" data-module="govuk-radios">
+                    <div class="govuk-radios__item">
+                      <input id="hours-confirm-option-1" class="govuk-radios__input" type="radio" value="20 hours or more per week" name="further_education_payments_providers_claims_verification_teaching_hours_per_week_form[provider_verification_teaching_hours_per_week]" {% if (data['further_education_payments_providers_claims_verification_teaching_hours_per_week_form'] or {})['provider_verification_teaching_hours_per_week'] == '20 hours or more per week' and data['hoursCorrect'] == 'no' %}checked{% endif %}>
+                      <label for="hours-confirm-option-1" class="govuk-label govuk-radios__label">20 hours or more per week</label>
+                    </div>
+                    <div class="govuk-radios__item">
+                      <input id="hours-confirm-option-2" class="govuk-radios__input" type="radio" value="12 or more hours per week, but fewer than 20" name="further_education_payments_providers_claims_verification_teaching_hours_per_week_form[provider_verification_teaching_hours_per_week]" {% if (data['further_education_payments_providers_claims_verification_teaching_hours_per_week_form'] or {})['provider_verification_teaching_hours_per_week'] == '12 or more hours per week, but fewer than 20' and data['hoursCorrect'] == 'no' %}checked{% endif %}>
+                      <label for="hours-confirm-option-2" class="govuk-label govuk-radios__label">12 or more hours per week, but fewer than 20</label>
+                    </div>
+                    <div class="govuk-radios__item">
+                      <input id="hours-confirm-option-3" class="govuk-radios__input" type="radio" value="2.5 or more hours per week, but fewer than 12" name="further_education_payments_providers_claims_verification_teaching_hours_per_week_form[provider_verification_teaching_hours_per_week]" {% if (data['further_education_payments_providers_claims_verification_teaching_hours_per_week_form'] or {})['provider_verification_teaching_hours_per_week'] == '2.5 or more hours per week, but fewer than 12' and data['hoursCorrect'] == 'no' %}checked{% endif %}>
+                      <label for="hours-confirm-option-3" class="govuk-label govuk-radios__label">2.5 or more hours per week, but fewer than 12</label>
+                    </div>
+                    <div class="govuk-radios__item">
+                      <input id="hours-confirm-option-4" class="govuk-radios__input" type="radio" value="Fewer than 2.5 hours each week" name="further_education_payments_providers_claims_verification_teaching_hours_per_week_form[provider_verification_teaching_hours_per_week]" {% if (data['further_education_payments_providers_claims_verification_teaching_hours_per_week_form'] or {})['provider_verification_teaching_hours_per_week'] == 'Fewer than 2.5 hours each week' and data['hoursCorrect'] == 'no' %}checked{% endif %}>
+                      <label for="hours-confirm-option-4" class="govuk-label govuk-radios__label">Fewer than 2.5 hours each week</label>
+                    </div>
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <button type="submit" formnovalidate="formnovalidate" class="govuk-button" data-module="govuk-button" data-prevent-double-click="true">Continue</button>
+        <button type="submit" formnovalidate="formnovalidate" class="govuk-button govuk-button--secondary govuk-!-margin-left-2" data-module="govuk-button" data-prevent-double-click="true" name="save_and_exit" value="true">Save and come back later</button>
+        <details class="govuk-details">
+          <summary class="govuk-details__summary"><span class="govuk-details__summary-text">How to work out timetabled teaching hours</span></summary>
+          <div class="govuk-details__text">
+            <p class="govuk-body"> ‘Timetabled teaching hours‘ refer to the time you spend independently teaching lessons to classes of students of all ages. </p>
+            <p class="govuk-body"> If these hours vary during the term for example, on a variable hours contract, use the average number of hours per week for the spring term. </p>
+          </div>
+        </details>
+      </form>
+    </div>
+
+
+
+</div>
+{% endblock %}

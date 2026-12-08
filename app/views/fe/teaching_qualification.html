@@ -9,7 +9,7 @@
 {% block pageBeforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/one-login-start"
+    href: "/fe/fe_search" if data['flowVersion'] == 'v2' else ("/fe/prototype-returning-claimant" if data['startyearFromPrevious'] == 'yes' else "/fe/academic_year_old")
   }) }}
 {% endblock %}
 

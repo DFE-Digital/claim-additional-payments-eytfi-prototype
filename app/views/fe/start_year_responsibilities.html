@@ -1,0 +1,58 @@
+{% extends "layouts/main_fe.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% set pageName = "Which academic year did you first do all of these in England?" %}
+
+{# Version 2 of the start year question: asked straight after the responsibilities question #}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/fe/prototype-returning-claimant"
+  }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="/fe/start_year_responsibilities">
+
+      <h1 class="govuk-heading-l">Which academic year did you first do all of these in England?</h1>
+
+      <p class="govuk-body">This is the first academic year you did all of the following at a post-16-only education provider in England:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>independently teaching timetabled guided learning hours to classes of students</li>
+        <li>planning and preparing lessons for classes of students</li>
+        <li>assessing learning and reporting on progress for classes of students</li>
+      </ul>
+      <p class="govuk-body">This includes years when you were employed through an agency or taught at a non-statutory education provider.</p>
+
+      {{ govukRadios({
+        name: "startyear",
+        fieldset: {
+          legend: {
+            text: "Which academic year did you first do all of these in England?",
+            classes: "govuk-visually-hidden"
+          }
+        },
+        items: [
+          { value: "September 2026 to August 2027", text: "September 2026 to August 2027" },
+          { value: "September 2025 to August 2026", text: "September 2025 to August 2026" },
+          { value: "September 2024 to August 2025", text: "September 2024 to August 2025" },
+          { value: "September 2023 to August 2024", text: "September 2023 to August 2024" },
+          { value: "September 2022 to August 2023", text: "September 2022 to August 2023" },
+          { divider: "or" },
+          { value: "Before September 2022", text: "Before September 2022" }
+        ],
+        value: data['startyear']
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

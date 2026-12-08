@@ -1,0 +1,45 @@
+{% extends "layouts/main_fe.html" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% set pageName = "Do you currently do all of the following in your job?" %}
+
+{# Version 2 of the staff question: paired with the start year question that follows it #}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="/fe/responsibilities">
+
+      {% set hintHtml %}
+        <ul class="govuk-list govuk-list--bullet govuk-hint">
+          <li>independently teach timetabled guided learning hours to classes of students</li>
+          <li>plan and prepare lessons for classes of students</li>
+          <li>assess learning and report on progress for classes of students</li>
+        </ul>
+      {% endset %}
+
+      {{ govukRadios({
+        name: "staff",
+        fieldset: {
+          legend: {
+            text: "Do you currently do all of the following in your job?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { html: hintHtml },
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No" }
+        ],
+        value: data['staff']
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

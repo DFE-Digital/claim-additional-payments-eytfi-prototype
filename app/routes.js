@@ -111,6 +111,39 @@ router.post('/schools/accept-payment', (req, res) => {
   res.redirect('/schools/how-we-will-use-your-information_nonotify')
 })
 
+// CONCEPT (FE provider): confirm the claimant's teaching hours with 'Is this correct?'
+// Yes saves the claimant's answer as the provider's answer. No keeps the option they picked.
+// Registered before the returnUrl catch-all so it can save the answer first.
+router.post('/fe/provider/hours_confirm', (req, res) => {
+  const data = req.session.data
+  const formKey = 'further_education_payments_providers_claims_verification_teaching_hours_per_week_form'
+  data[formKey] = data[formKey] || {}
+  if (data.hoursCorrect === 'yes') {
+    // Confirming keeps the claimant's own answer (example if this claimant has none)
+    const claimantAnswer = (providerClaimantAnswers[data.claimant] || {}).hours || '12 or more hours per week, but fewer than 20'
+    data[formKey].provider_verification_teaching_hours_per_week = claimantAnswer
+    req.session.providerConfirmed = [...new Set([...(req.session.providerConfirmed || []), 'hours'])]
+  }
+  const returnUrl = req.session.returnUrl
+  if (returnUrl) {
+    delete req.session.returnUrl
+    return res.redirect(returnUrl)
+  }
+  res.redirect('/fe/provider/age')
+})
+
+// FE start year: registered before the returnUrl catch-all so a Change from
+// check answers still goes to the ineligible page for 'Before September 2022'.
+router.post('/fe/start_year_responsibilities', (req, res, next) => {
+  if (req.session.data.startyear === 'Before September 2022') {
+    delete req.session.returnUrl
+    req.session.data.academic = 'no'
+    return res.redirect('/fe/ineligible_years')
+  }
+  req.session.data.academic = 'yes'
+  next()
+})
+
 router.post('*', function (req, res, next) {
   const returnUrl = req.session.returnUrl
   if (returnUrl) {
@@ -119,6 +152,31 @@ router.post('*', function (req, res, next) {
   }
   next()
 })
+
+/* Parked (out of MVP scope): provider early stop, Year 3 proposed changes item 8
+// FE PROVIDER: stop early (Year 3 proposed changes, item 8).
+// Role page posts to /years; contract page posts to /performance.
+const PV_ROLE = 'further_education_payments_providers_claims_verification_teaching_responsibilities_form'
+const PV_CONTRACT = 'further_education_payments_providers_claims_verification_contract_type_form'
+
+router.post('/fe/provider/years', (req, res, next) => {
+  const role = (req.session.data[PV_ROLE] || {}).provider_verification_teaching_responsibilities
+  if (role === 'No') return res.redirect('/fe/provider/check_ended')
+  next()
+})
+
+router.post('/fe/provider/subject2', (req, res, next) => {
+  const contract = (req.session.data[PV_CONTRACT] || {}).provider_verification_contract_type || ''
+  if (contract.startsWith('Did not have a direct contract')) return res.redirect('/fe/provider/check_ended')
+  next()
+})
+
+router.post('/fe/provider/performance', (req, res, next) => {
+  const contract = (req.session.data[PV_CONTRACT] || {}).provider_verification_contract_type || ''
+  if ((contract.startsWith('Does not currently have a direct contract') || contract.startsWith('Did not have a direct contract'))) return res.redirect('/fe/provider/check_ended')
+  next()
+})
+*/
 
 ///////
 // FE PROVIDER: which claimant is being verified
@@ -247,6 +305,8 @@ router.use('/fe/provider', function (req, res, next) {
   }
 
   res.locals.claimantName = data.claimant || 'John Doe'
+  // What the claimant originally answered, for pages that ask the provider to confirm it
+  res.locals.claimantOriginalAnswers = providerClaimantAnswers[data.claimant] || {}
 
   // Answers for the check pages: providerAnswers.hours.text, .changed
   const original = providerClaimantAnswers[data.claimant] || {}
@@ -1413,11 +1473,11 @@ router.post('/fe/one-login', (req, res) => {
   }
 
   else if (oneLogin == 'no') {
-    return res.redirect('staff')
+    return res.redirect('responsibilities')
   }
 
   else{
-    return res.redirect('staff')
+    return res.redirect('responsibilities')
   }
 
 })
@@ -1452,7 +1512,7 @@ router.post('/fe/one-login-continue-to-service', (req, res) => {
   } else if (oneLoginJourney == 'previous_final_year') {
     return res.redirect('check_previous_application_final_year')
   } else{
-    return res.redirect('staff')
+    return res.redirect('responsibilities')
   }
 
 })
@@ -1463,7 +1523,7 @@ router.post('/fe/fe_search_result', (req, res) => {
   var schoolValid = req.session.data.schoolValid
 
   if (schoolValid == 'employer valid') {
-    return res.redirect('academic_year_old')
+    return res.redirect('prototype-returning-claimant')
   }
 
   else{
@@ -1547,6 +1607,48 @@ router.post('/fe/staff', (req, res) => {
 })
 
 
+// ---- Version 2 of the responsibilities + start year questions ----
+// Start at /fe/responsibilities to use v2. /fe/staff keeps the original flow (v1).
+router.get('/fe/staff', (req, res) => {
+  req.session.data.flowVersion = 'v1'
+  res.render('fe/staff')
+})
+
+router.get('/fe/responsibilities', (req, res) => {
+  req.session.data.flowVersion = 'v2'
+  res.render('fe/responsibilities')
+})
+
+router.post('/fe/responsibilities', (req, res) => {
+  if (req.session.data.staff === 'no') {
+    return res.redirect('ineligible')
+  }
+  return res.redirect('prototype-returning-claimant')
+})
+
+router.post('/fe/start_year_responsibilities', (req, res) => {
+  if (req.session.data.startyear === 'Before September 2022') {
+    req.session.data.academic = 'no'
+    return res.redirect('ineligible_years')
+  }
+  req.session.data.academic = 'yes'
+  return res.redirect('fe_search')
+})
+
+// Prototype only: choose new or returning claimant.
+// Live service would know this from the claimant's One Login (linked to their previous claim).
+router.post('/fe/prototype-returning-claimant', (req, res) => {
+  const data = req.session.data
+  if (data.claimantType === 'returning') {
+    data.startyear = data.previousStartYear || 'September 2023 to August 2024'
+    data.startyearFromPrevious = 'yes'
+    data.academic = 'yes'
+    return res.redirect(data.flowVersion === 'v2' ? 'fe_search' : 'teaching_qualification')
+  }
+  data.startyearFromPrevious = 'no'
+  return res.redirect(data.flowVersion === 'v2' ? 'start_year_responsibilities' : 'academic_year_old')
+})
+
 // Old design of the start year question: one page listing each academic year
 router.post('/fe/academic_year_old', (req, res) => {
   if (req.session.data.startyear === 'Before September 2022') {
@@ -1554,6 +1656,14 @@ router.post('/fe/academic_year_old', (req, res) => {
     return res.redirect('ineligible_years')
   }
   req.session.data.academic = 'yes'
+  return res.redirect('teaching_qualification') // directly_employed parked (out of MVP scope)
+})
+
+// Spring term direct employment check (added after the start year question)
+router.post('/fe/directly_employed', (req, res) => {
+  if (req.session.data.directlyEmployed === 'no') {
+    return res.redirect('ineligible_directly_employed')
+  }
   return res.redirect('teaching_qualification')
 })
 
@@ -1593,7 +1703,9 @@ router.post('/fe/contract', (req, res) => {
   var contract = req.session.data.contract
 
   if (contract == 'Fixed term') {
-    return res.redirect('contract_fixedterm')
+    // Fixed-term contract page removed (Year 3 proposed changes, item 4):
+    // fixed term and variable hours both go straight to the full spring term question
+    return res.redirect('contract_variable')
   } else if (contract == 'Variable hours') {
     return res.redirect('contract_variable')
   } else if (contract == 'Permanent') {
@@ -1630,7 +1742,7 @@ router.post('/fe/contract_variable', (req, res) => {
     return res.redirect('contract_permanent')
   } 
   else{
-    return res.redirect('ineligible_yet')
+    return res.redirect('ineligible_yet') // ineligible_spring_term parked (DD9: not a priority)
   }
 
 
