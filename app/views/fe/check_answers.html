@@ -41,7 +41,7 @@
 				</dd>
 			</div>
 			<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Which academic year did you start your further education (FE) teaching career in England?</dt>
-				<dd class="govuk-summary-list__value">{% if data['startyear'] %} {{ data['startyear'] }}{% else %}  September 2026 to August 2027 {% endif %}{% if data['startyearFromPrevious'] == 'yes' %}<p class="govuk-hint govuk-!-margin-top-1 govuk-!-margin-bottom-0">From your previous claim, checked with your provider. If this is wrong, email <a class="govuk-link" href="mailto:FE-targeted.retention-incentive@education.gov.uk">FE-targeted.retention-incentive@education.gov.uk</a>.</p>{% endif %}</dd>
+				<dd class="govuk-summary-list__value">{% if data['startyear'] %} {{ data['startyear'] }}{% else %}  September 2026 to August 2027 {% endif %}{% if data['startyearFromPrevious'] == 'yes' %}<p class="govuk-hint govuk-!-margin-top-1 govuk-!-margin-bottom-0">From your previous claim, checked with your provider.</p>{% endif %}</dd>
 				<dd class="govuk-summary-list__actions">
           {# New claimants can change their start year. Returning claimants can't: it was checked with their provider, so they contact us instead #}
           {% if data['startyearFromPrevious'] != 'yes' %}
