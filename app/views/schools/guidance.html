@@ -1,84 +1,678 @@
-{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+<!DOCTYPE html>
+<html class="govuk-template" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title lang="en">Targeted retention incentive payments for school teachers - GOV.UK</title>
 
-{% set pageName = "Targeted retention incentive payments for school teachers" %}
+    <script src="/assets/frontend/govuk_publishing_components/vendor/lux/lux-measurer-d66192b1b665d415e1874e49a48138b7ae339548aa6cdb8687c7f9933e72b969.js" async="async"></script>
+    <script src="/assets/frontend/govuk_publishing_components/rum-custom-data-b9e1806d1da2fa8ef1855d01aa71ba5eb0afc010dd2c4de3672cc7c7a39b0c8c.js" type="module"></script>
+    <script src="/assets/frontend/govuk_publishing_components/rum-loader-a65b10e18ceeba3bd8a2eac507c7f2c513cdc82f35097df903fdea87f1dc2e33.js" async="async" data-lux-reporter-script="/assets/frontend/govuk_publishing_components/vendor/lux/lux-reporter-8a58c323b36d73e12262d8c5e96fc3d791430130a1867da29d56ffacca960a0e.js"></script>
 
-{% block pageTitle %}
-  Targeted retention incentive payments for school teachers - GOV.UK
-{% endblock %}
+    <meta name="govuk:components_gem_version" content="72.1.1">
+    <script src="/assets/frontend/govuk_publishing_components/load-analytics-d5c92d4ce9f98141170a466427da86ca1ff62f234637bf0776121e6df57b3b67.js" type="module"></script>
 
-{# Markup and content copied from https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-school-teachers
-   Styles are in app/assets/sass/_govuk-guidance.scss #}
+    <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="7hndQI4gINUW_c7MVw8lCSQvW2vM09TbGlXswiXnQ1kNzW7B8eftDMGn_cfa0mwrL1CmqmA4PR8oaSe3yfTklg" />
 
-{# GOV.UK guidance pages have no service name bar under the header #}
-{% block govukServiceNavigation %}{% endblock %} 
+    <link rel="stylesheet" href="/assets/frontend/application-ea9670b6621e7f5b3f8183dba4247922763d846a06d48c4ccdfc9eb82271fb6b.css" media="all" />
+    <link rel="icon" sizes="48x48" href="/assets/frontend/favicon-24f9fbe064118d58937932e73edafd1d50cb60f7bd84f52308382a309bc2d655.ico">
+    <link rel="icon" sizes="any" href="/assets/frontend/favicon-d962d21b5bb443f546c097ea21b567cde639adef7370da45be5e349ba8d62d33.svg" type="image/svg+xml">
+    <link rel="mask-icon" href="/assets/frontend/govuk-icon-mask-cdf4265165f8d7f9eec54aa2c1dfbb3d8b6d297c5d7919f0313e0836a5804bb6.svg" color="#1d70b8">
+    <link rel="apple-touch-icon" href="/assets/frontend/govuk-icon-180-be61c7a71ccf37f253ddaf9fc1d6853246b36cd8a1307c9261f0c7229bb6d145.png">
 
-{% block content %}
-<span id="Top"></span>
-<div class="page-title">
-  <div class="page-title__column page-title__heading">
-    <div class="gem-c-heading govuk-!-margin-bottom-6">
-      <span class="govuk-caption-xl gem-c-heading__context">Guidance</span>
-      <h1 class="gem-c-heading__text govuk-heading-xl">Targeted retention incentive payments for school teachers</h1>
+    <meta name="theme-color" content="#1d70b8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta property="og:image" content="https://www.gov.uk/assets/frontend/govuk-opengraph-image-4196a4d6333cf92aaf720047f56cfd91b3532d7635fc21ebcf0d5897df6b5f77.png">
+
+      
+<script type="application/ld+json">
+  {
+  "@context": "http://schema.org",
+  "@type": "FAQPage",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-school-teachers"
+  },
+  "name": "Targeted retention incentive payments for school teachers",
+  "datePublished": "2024-09-04T00:00:00+01:00",
+  "dateModified": "2026-12-03T09:30:02+00:00",
+  "text": "Eligible chemistry, computing, mathematics and physics teachers can apply for targeted retention incentive payments from 1 March 2027.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "GOV.UK",
+    "url": "https://www.gov.uk",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.gov.uk/assets/frontend/govuk_publishing_components/govuk-logo-b8553f688131fad665e52a8c2df7633f9cd1c0fffb9f69703cc68c728e7b3b74.png"
+    }
+  },
+  "image": [
+    "https://www.gov.uk/assets/frontend/govuk_publishing_components/govuk-schema-placeholder-1x1-2672c0fb7a5d5f947d880522c509ebe7f2be090885883cc94418f6860e812e15.png",
+    "https://www.gov.uk/assets/frontend/govuk_publishing_components/govuk-schema-placeholder-4x3-194fde4197f00e669f6f52c182df2ed707bfb2024c9ef39f7a2ed20da62b90eb.png",
+    "https://www.gov.uk/assets/frontend/govuk_publishing_components/govuk-schema-placeholder-16x9-30e6c0e035636ee6b9dc72ae254bcd4a925182805afe7c5b7170cf2394894b28.png"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Department for Education",
+    "url": "https://www.gov.uk/government/organisations/department-for-education"
+  },
+  "isPartOf": [
+    {
+      "@context": "http://schema.org",
+      "@type": "CreativeWork",
+      "sameAs": "https://www.gov.uk/government/collections/additional-payments-for-teaching-eligibility-and-payment-details"
+    }
+  ],
+  "about": [
+    {
+      "@context": "http://schema.org",
+      "@type": "Thing",
+      "sameAs": "https://www.gov.uk/education/recruiting-inducting-and-managing-teachers"
+    }
+  ],
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Targeted retention incentive payments for school teachers",
+      "url": "https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-school-teachers",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "url": "https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-school-teachers",
+        "text": "\u003cdiv class=\"govspeak\"\u003e\n\u003ch2 id=\"what-youll-get\"\u003eWhat you’ll get\u003c/h2\u003e\n\n\u003cp\u003eThe targeted retention incentive ranges from £2,000 to £6,000, depending on the school you teach in.\u003c/p\u003e\n\n\u003cp\u003eEligible teachers of the following subjects can claim a targeted retention incentive payment for teaching in eligible state-funded secondary schools:\u003c/p\u003e\n\n\u003cul\u003e\n  \u003cli\u003echemistry\u003c/li\u003e\n  \u003cli\u003ecomputing\u003c/li\u003e\n  \u003cli\u003emathematics\u003c/li\u003e\n  \u003cli\u003ephysics\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch2 id=\"when-to-apply\"\u003eWhen to apply\u003c/h2\u003e\n\n\u003cp\u003eApplications open during a set application window, with dates confirmed each academic year.\u003c/p\u003e\n\n\u003cp\u003eIn the 2026 to 2027 academic year, you will be able to claim from 1 March 2027 to 31 May 2027. Your claim will be verified by \u003cabbr title=\"Department for Education\"\u003eDfE\u003c/abbr\u003e from April 2027 onwards.\u003c/p\u003e\n\n\u003cp\u003eYou will not be able to make a claim for a specific year once the application window for that year has closed.\u003c/p\u003e\n\n\u003ch2 id=\"eligibility-criteria\"\u003eEligibility criteria\u003c/h2\u003e\n\n\u003cp\u003eYou must meet the eligibility criteria to be able to claim any additional payments.\u003c/p\u003e\n\n\u003cp\u003eLearn more about \u003ca href=\"https://www.gov.uk/government/collections/additional-payments-for-teaching-eligibility-and-payment-details\"\u003ewhat additional payments are available\u003c/a\u003e.\u003c/p\u003e\n\n\u003ch3 id=\"school-eligibility-and-payment-amount\"\u003eSchool eligibility and payment amount\u003c/h3\u003e\n\n\u003cp\u003eWe are introducing a new school targeting approach which targets schools most in need nationally based on pupil deprivation and attainment.\u003c/p\u003e\n\n\u003cp\u003eYou can see which schools are eligible in the 2026 to 2027 academic year below. For the 2026 to 2027 academic year only, teachers in schools which were previously eligible are guaranteed a transitional payment of half the value they received previously.\u003c/p\u003e\n\n\u003cp\u003e\u003cspan class=\"gem-c-attachment-link\"\u003e\n  \u003ca class=\"govuk-link\" href=\"https://assets.publishing.service.gov.uk/media/6ac7c3ddf1ba855cc196a9a8/Targeted_retention_incentive_eligible_and_ineligible_schools.xlsx\"\u003eList of eligible and non-eligible schools for targeted retention incentive payment\u003c/a\u003e  (\u003cspan class=\"gem-c-attachment-link__attribute\"\u003eMS Excel Spreadsheet\u003c/span\u003e, \u003cspan class=\"gem-c-attachment-link__attribute\"\u003e312 KB\u003c/span\u003e)\u003c/span\u003e\u003c/p\u003e\n\n\u003cp\u003eWe have produced a \u003cspan class=\"gem-c-attachment-link\"\u003e\n  \u003ca class=\"govuk-link\" href=\"https://assets.publishing.service.gov.uk/media/6ac7c402b016250bca013ac4/Targeted_retention_incentive_for_school_teachers_methodology.pdf\"\u003emethodology document\u003c/a\u003e  (\u003cspan class=\"gem-c-attachment-link__attribute\"\u003e\u003cabbr title=\"Portable Document Format\" class=\"gem-c-attachment-link__abbr\"\u003ePDF\u003c/abbr\u003e\u003c/span\u003e, \u003cspan class=\"gem-c-attachment-link__attribute\"\u003e113 KB\u003c/span\u003e, \u003cspan class=\"gem-c-attachment-link__attribute\"\u003e2 pages\u003c/span\u003e)\u003c/span\u003e that explains our school targeting approach.\u003c/p\u003e\n\n\u003ch3 id=\"years-in-teaching\"\u003eYears in teaching\u003c/h3\u003e\n\n\u003cp\u003eYou must be in your first 5 years of teaching as a qualified teacher to claim.\u003c/p\u003e\n\n\u003cp\u003eThis means you must have obtained qualified teacher status (\u003cabbr title=\"qualified teacher status\"\u003eQTS\u003c/abbr\u003e) or qualified teacher learning and skills (\u003cabbr title=\"qualified teacher learning and skills\"\u003eQTLS\u003c/abbr\u003e) status in one of these academic years:\u003c/p\u003e\n\n\u003cul\u003e\n  \u003cli\u003e2021 to 2022\u003c/li\u003e\n  \u003cli\u003e2022 to 2023\u003c/li\u003e\n  \u003cli\u003e2023 to 2024\u003c/li\u003e\n  \u003cli\u003e2024 to 2025\u003c/li\u003e\n  \u003cli\u003e2025 to 2026\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003cp\u003eThe academic year normally runs from 1 September to 31 August.\u003c/p\u003e\n\n\u003ch3 id=\"qualifications\"\u003eQualifications\u003c/h3\u003e\n\n\u003cp\u003eTo claim, you must have completed at least one of the following:\u003c/p\u003e\n\n\u003cul\u003e\n  \u003cli\u003ean initial teacher training course specialising in mathematics, physics, chemistry or computing\u003c/li\u003e\n  \u003cli\u003ea UK undergraduate or postgraduate degree related to mathematics, physics, chemistry or computing on the JACS 3.0 principal subject codes or with a relevant \u003cspan class=\"gem-c-attachment-link\"\u003e\n  \u003ca class=\"govuk-link\" href=\"https://assets.publishing.service.gov.uk/media/66d739a79084b18b95709f78/LUP-JACS3_and_HECoS_codes_updated.ods\"\u003ehigher education classification of subjects (HECoS) code\u003c/a\u003e  (\u003cspan class=\"gem-c-attachment-link__attribute\"\u003e\u003cabbr title=\"OpenDocument Spreadsheet\" class=\"gem-c-attachment-link__abbr\"\u003eODS\u003c/abbr\u003e\u003c/span\u003e, \u003cspan class=\"gem-c-attachment-link__attribute\"\u003e9.25 KB\u003c/span\u003e)\u003c/span\u003e\n\u003c/li\u003e\n  \u003cli\u003ean equivalent non-UK degree\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch3 id=\"qts-and-qtls\"\u003e\n\u003cabbr title=\"qualified teacher status\"\u003eQTS\u003c/abbr\u003e and \u003cabbr title=\"qualified teacher learning and skills\"\u003eQTLS\u003c/abbr\u003e\n\u003c/h3\u003e\n\n\u003cp\u003eYou must have either:\u003c/p\u003e\n\n\u003cul\u003e\n  \u003cli\u003e\u003ca href=\"https://www.gov.uk/guidance/qualified-teacher-status-qts\"\u003equalified teacher status (\u003cabbr title=\"qualified teacher status\"\u003eQTS\u003c/abbr\u003e)\u003c/a\u003e\u003c/li\u003e\n  \u003cli\u003e\n\u003ca href=\"https://www.gov.uk/guidance/qualified-teacher-status-qts#qualified-teacher-learning-and-skills-qtls\"\u003equalified teacher learning and skills (\u003cabbr title=\"qualified teacher learning and skills\"\u003eQTLS\u003c/abbr\u003e)\u003c/a\u003e status and membership of the Society for Education and Training\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch3 id=\"employment\"\u003eEmployment\u003c/h3\u003e\n\n\u003cp\u003eYou must be primarily employed as a teacher in an eligible state-funded secondary or special school in England when you apply for the payment. \u003c/p\u003e\n\n\u003cp\u003eYou must have at least 50% of your contracted teaching hours allocated to one or more of the eligible subjects at the time of the application.\u003c/p\u003e\n\n\u003ch3 id=\"supply-and-independent-school-teachers\"\u003eSupply and independent school teachers\u003c/h3\u003e\n\n\u003cp\u003eIf you’re a supply teacher, to be eligible for this payment, you must:\u003c/p\u003e\n\n\u003cul\u003e\n  \u003cli\u003ebe employed directly by the school\u003c/li\u003e\n  \u003cli\u003ehave been working for at least one term before applying\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003cp\u003eIf you’re employed by a private supply-teaching agency or teach in an independent school, you’re not eligible.\u003c/p\u003e\n\n\u003ch3 id=\"part-time-teachers\"\u003ePart-time teachers\u003c/h3\u003e\n\n\u003cp\u003eIf you’re a part-time teacher, you’re eligible for the same targeted retention incentive payment amount as a full-time teacher.\u003c/p\u003e\n\n\u003cp\u003eYou still need to meet all the eligibility criteria.\u003c/p\u003e\n\n\u003ch3 id=\"breaks-in-teaching\"\u003eBreaks in teaching\u003c/h3\u003e\n\n\u003cp\u003eYou’re still eligible if you have some statutory breaks in your normal employment such as:\u003c/p\u003e\n\n\u003cul\u003e\n  \u003cli\u003esickness\u003c/li\u003e\n  \u003cli\u003ematernity, paternity, parental or adoption leave\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003cp\u003eYou should apply for payments as usual during these breaks before the claim window closes each year.\u003c/p\u003e\n\n\u003ch3 id=\"performance\"\u003ePerformance\u003c/h3\u003e\n\n\u003cp\u003eYou must not currently be subject to any:\u003c/p\u003e\n\n\u003cul\u003e\n  \u003cli\u003eformal performance measures as a result of continuous poor teaching standards\u003c/li\u003e\n  \u003cli\u003edisciplinary action\u003c/li\u003e\n\u003c/ul\u003e\n\n\u003ch2 id=\"payments\"\u003ePayments\u003c/h2\u003e\n\n\u003cp\u003eWe make the payment in one lump sum.\u003c/p\u003e\n\n\u003cp\u003eIf you’re eligible for both the targeted retention incentive for \u003cabbr title=\"further education\"\u003eFE\u003c/abbr\u003e teachers and the targeted retention incentive for school teachers, you can only claim one of these additional payments in the same academic year.\u003c/p\u003e\n\n\u003cp\u003eHowever, if you’re eligible to \u003ca href=\"https://www.gov.uk/guidance/teachers-claim-back-your-student-loan-repayments\"\u003eclaim back your student loan repayments\u003c/a\u003e, you’ll be able to claim these as well as a targeted retention incentive payment.\u003c/p\u003e\n\n\u003ch3 id=\"taxable-income-and-national-insurance\"\u003eTaxable income and National Insurance\u003c/h3\u003e\n\n\u003cp\u003eWe’ll pay \u003ca href=\"https://www.gov.uk/income-tax-rates#income-tax-rates-and-bands\"\u003eNational Insurance and basic rate Income Tax\u003c/a\u003e for the payment on your behalf. If you are or become a higher-rate taxpayer, you’ll need to pay any Income Tax at the higher rate through \u003cabbr title=\"Pay As You Earn\"\u003ePAYE\u003c/abbr\u003e.\u003c/p\u003e\n\n\u003cp\u003eThe payment is not part of your salary from your employer. You, your employer or the government will not make a contribution to your pension as part of this payment.\u003c/p\u003e\n\n\u003cp\u003eYour payment, along with the Income Tax and National Insurance contributions paid on your behalf, will all count towards your income. You should consider how this will affect any other benefits or tax credits.\u003c/p\u003e\n\n\u003ch3 id=\"student-loan-deductions\"\u003eStudent loan deductions\u003c/h3\u003e\n\n\u003cp\u003eIf you have a student loan you’re currently paying off, a deduction will go towards repaying it. This is automatically taken from your payment.\u003c/p\u003e\n\n\u003ch2 id=\"contact\"\u003eContact\u003c/h2\u003e\n\n\u003cp\u003eFor any queries about targeted retention incentive payments, email:\u003cbr\u003e\n\u003ca href=\"mailto:schools-targeted.retention-incentive@education.gov.uk\"\u003eschools-targeted.retention-incentive@education.gov.uk\u003c/a\u003e.\u003c/p\u003e\n\n\u003c/div\u003e"
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="canonical" href="https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-school-teachers">
+
+<meta property="og:site_name" content="GOV.UK">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-school-teachers">
+<meta property="og:title" content="Targeted retention incentive payments for school teachers">
+<meta property="og:description" content="Eligible chemistry, computing, mathematics and physics teachers can apply for targeted retention incentive payments from 1 March 2027.">
+
+  <meta name="twitter:card" content="summary">
+
+  <meta name="description" content="Eligible chemistry, computing, mathematics and physics teachers can apply for targeted retention incentive payments from 1 March 2027.">
+
+  <link rel="stylesheet" href="/assets/frontend/views/_published-dates-button-group-72393e81651841507f025ebaaf569a353bd99d290437564d194e3e4a27bb18b5.css" media="all" />
+
+  <meta name="csp-nonce" content="NL4NFTiNEvmyy+AXF6ouMw==" />
+
+<link title="Search" rel="search" type="application/opensearchdescription+xml" href="/search/opensearch.xml">
+
+  
+  <meta name="govuk:format" content="detailed_guide">
+  <meta name="govuk:publishing-app" content="whitehall">
+  <meta name="govuk:rendering-app" content="frontend">
+  <meta name="govuk:schema-name" content="detailed_guide">
+  <meta name="govuk:content-id" content="74ef992d-858c-4cd2-b397-be744da288a3">
+  <meta name="govuk:content-has-history" content="true">
+  <meta name="govuk:ga4-base-path" content="/guidance/targeted-retention-incentive-payments-for-school-teachers">
+  <meta name="govuk:first-published-at" content="2024-09-04T00:00:00+01:00">
+  <meta name="govuk:updated-at" content="2026-12-03T09:30:02+00:00">
+  <meta name="govuk:public-updated-at" content="2026-12-03T09:30:02+00:00">
+  <meta name="govuk:primary-publishing-organisation" content="Department for Education">
+  <meta name="govuk:organisations" content="&lt;D6&gt;">
+  <meta name="govuk:taxonomy_level1" content="education">
+  <meta name="govuk:taxon-id" content="73c19fc1-d7ee-4d6c-b06e-446711ed9240">
+  <meta name="govuk:taxon-ids" content="73c19fc1-d7ee-4d6c-b06e-446711ed9240">
+  <meta name="govuk:taxon-slug" content="recruiting-inducting-and-managing-teachers">
+  <meta name="govuk:taxon-slugs" content="recruiting-inducting-and-managing-teachers">
+
+
+
+
+
+
+
+
+  </head>
+  <body class="gem-c-layout-for-public govuk-template__body">
+    <script nonce="NL4NFTiNEvmyy+AXF6ouMw==">
+//<![CDATA[
+      document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');
+
+//]]>
+</script>      
+<div id="global-cookie-message" data-module="cookie-banner" data-nosnippet="" aria-label="Cookies on GOV.UK" class="gem-c-cookie-banner govuk-clearfix govuk-cookie-banner js-banner-wrapper" role="region" hidden="hidden">
+  <div class="govuk-cookie-banner__message govuk-width-container">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h2 class="govuk-cookie-banner__heading govuk-heading-m">Cookies on GOV.UK</h2>
+        <div tabindex="-1" class="govuk-cookie-banner__content gem-c-cookie-banner__confirmation">
+          <div class="gem-c-cookie-banner__content"><p class='govuk-body'>We use some essential cookies to make this website work.</p><p class='govuk-body'>We’d like to set additional cookies to understand how you use GOV.UK, remember your settings and improve government services.</p><p class='govuk-body'>We also use cookies set by other sites to help us deliver content from their services.</p></div>
+          <p class="gem-c-cookie-banner__confirmation-message--accepted govuk-body" hidden
+            data-ga4-cookie-banner 
+            data-module="ga4-link-tracker"
+            data-ga4-set-indexes
+            data-ga4-link='{"event_name":"navigation","type":"cookie banner","section":"You have accepted additional cookies"}'
+          >You have accepted additional cookies. <span class="gem-c-cookie-banner__confirmation-message">You can <a class="govuk-link" href="/help/cookies">change your cookie settings</a> at any time.</span></p>
+          <p class="gem-c-cookie-banner__confirmation-message--rejected govuk-body" hidden>You have rejected additional cookies. <span class="gem-c-cookie-banner__confirmation-message">You can <a class="govuk-link" href="/help/cookies">change your cookie settings</a> at any time.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="js-confirmation-buttons govuk-button-group">
+      
+
+  <button class="gem-c-button govuk-button" type="submit" data-accept-cookies="true" data-cookie-types="all">Accept additional cookies</button>
+
+
+      
+
+  <button class="gem-c-button govuk-button" type="submit" data-reject-cookies="true">Reject additional cookies</button>
+
+
+      <a class="govuk-link" href="/help/cookies">View cookies</a>
+    </div>
+    <div hidden class="js-hide-button govuk-button-group">
+      <button
+        class="gem-c-cookie-banner__hide-button govuk-button"
+        data-hide-cookie-banner="true"
+        data-module="ga4-event-tracker"
+         data-ga4-event='{"event_name":"select_content","type":"cookie banner","action":"closed","section":"You have accepted additional cookies"}' >
+          Hide cookie message
+        </button>
     </div>
   </div>
+</div>
+      <a data-module="govuk-skip-link" class="gem-c-skip-link govuk-skip-link govuk-!-display-none-print" href="#content">Skip to main content</a>
+
+      <header>
+            <div data-module="ga4-event-tracker ga4-link-tracker" data-ga4-expandable="" class="gem-c-layout-super-navigation-header">
+<div class="gem-c-layout-super-navigation-header__nav-wrapper">
+  <div class="gem-c-layout-super-navigation-header__container govuk-width-container">
+    <nav
+      aria-labelledby="super-navigation-menu-heading"
+      class="gem-c-layout-super-navigation-header__content"
+      data-module="super-navigation-mega-menu">
+      <div class="gem-c-layout-super-navigation-header__header-logo">
+        <a class="govuk-header__homepage-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","external":"false","text":"GOV.UK","section":"Logo","index_link":1,"index_section":0,"index_section_count":2,"index_total":1}' id="logo" aria-label="Go to the GOV.UK homepage" href="/">
+          <svg
+  xmlns="http://www.w3.org/2000/svg"
+  focusable="false"
+  role="img"
+  viewBox="0 0 324 60"
+  height="30"
+  width="162"
+  fill="currentcolor"
+  class="govuk-header__logotype"
+  aria-label="GOV.UK">
+  <title>GOV.UK</title>
+  <g>
+    <circle cx="20" cy="17.6" r="3.7"></circle>
+    <circle cx="10.2" cy="23.5" r="3.7"></circle>
+    <circle cx="3.7" cy="33.2" r="3.7"></circle>
+    <circle cx="31.7" cy="30.6" r="3.7"></circle>
+    <circle cx="43.3" cy="17.6" r="3.7"></circle>
+    <circle cx="53.2" cy="23.5" r="3.7"></circle>
+    <circle cx="59.7" cy="33.2" r="3.7"></circle>
+    <circle cx="31.7" cy="30.6" r="3.7"></circle>
+    <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"></path>
+  </g>
+  <circle class="govuk-logo-dot" cx="226" cy="36" r="7.3"></circle>
+  <path d="M93.94 41.25c.4 1.81 1.2 3.21 2.21 4.62 1 1.4 2.21 2.41 3.61 3.21s3.21 1.2 5.22 1.2 3.61-.4 4.82-1c1.4-.6 2.41-1.4 3.21-2.41.8-1 1.4-2.01 1.61-3.01s.4-2.01.4-3.01v.14h-10.86v-7.02h20.07v24.08h-8.03v-5.56c-.6.8-1.38 1.61-2.19 2.41-.8.8-1.81 1.2-2.81 1.81-1 .4-2.21.8-3.41 1.2s-2.41.4-3.81.4a18.56 18.56 0 0 1-14.65-6.63c-1.6-2.01-3.01-4.41-3.81-7.02s-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83a20.45 20.45 0 0 1 19.46-13.65c3.21 0 4.01.2 5.82.8 1.81.4 3.61 1.2 5.02 2.01 1.61.8 2.81 2.01 4.01 3.21s2.21 2.61 2.81 4.21l-7.63 4.41c-.4-1-1-1.81-1.61-2.61-.6-.8-1.4-1.4-2.21-2.01-.8-.6-1.81-1-2.81-1.4-1-.4-2.21-.4-3.61-.4-2.01 0-3.81.4-5.22 1.2-1.4.8-2.61 1.81-3.61 3.21s-1.61 2.81-2.21 4.62c-.4 1.81-.6 3.71-.6 5.42s.8 5.22.8 5.22Zm57.8-27.9c3.21 0 6.22.6 8.63 1.81 2.41 1.2 4.82 2.81 6.62 4.82S170.2 24.39 171 27s1.4 5.62 1.4 8.83-.4 6.02-1.4 8.83-2.41 5.02-4.01 7.02-4.01 3.61-6.62 4.82-5.42 1.81-8.63 1.81-6.22-.6-8.63-1.81-4.82-2.81-6.42-4.82-3.21-4.41-4.01-7.02-1.4-5.62-1.4-8.83.4-6.02 1.4-8.83 2.41-5.02 4.01-7.02 4.01-3.61 6.42-4.82 5.42-1.81 8.63-1.81Zm0 36.73c1.81 0 3.61-.4 5.02-1s2.61-1.81 3.61-3.01 1.81-2.81 2.21-4.41c.4-1.81.8-3.61.8-5.62 0-2.21-.2-4.21-.8-6.02s-1.2-3.21-2.21-4.62c-1-1.2-2.21-2.21-3.61-3.01s-3.21-1-5.02-1-3.61.4-5.02 1c-1.4.8-2.61 1.81-3.61 3.01s-1.81 2.81-2.21 4.62c-.4 1.81-.8 3.61-.8 5.62 0 2.41.2 4.21.8 6.02.4 1.81 1.2 3.21 2.21 4.41s2.21 2.21 3.61 3.01c1.4.8 3.21 1 5.02 1Zm36.32 7.96-12.24-44.15h9.83l8.43 32.77h.4l8.23-32.77h9.83L200.3 58.04h-12.24Zm74.14-7.96c2.18 0 3.51-.6 3.51-.6 1.2-.6 2.01-1 2.81-1.81s1.4-1.81 1.81-2.81a13 13 0 0 0 .8-4.01V13.9h8.63v28.15c0 2.41-.4 4.62-1.4 6.62-.8 2.01-2.21 3.61-3.61 5.02s-3.41 2.41-5.62 3.21-4.62 1.2-7.02 1.2-5.02-.4-7.02-1.2c-2.21-.8-4.01-1.81-5.62-3.21s-2.81-3.01-3.61-5.02-1.4-4.21-1.4-6.62V13.9h8.63v26.95c0 1.61.2 3.01.8 4.01.4 1.2 1.2 2.21 2.01 2.81.8.8 1.81 1.4 2.81 1.81 0 0 1.34.6 3.51.6Zm34.22-36.18v18.92l15.65-18.92h10.82l-15.03 17.32 16.03 26.83h-10.21l-11.44-20.21-5.62 6.22v13.99h-8.83V13.9"></path>
+</svg>
+
+</a></div>      <h2 id="super-navigation-menu-heading" class="govuk-visually-hidden">
+        Navigation menu
+      </h2>
+
+
+      <div class="gem-c-layout-super-navigation-header__navigation-item">
+        <a class="gem-c-layout-super-navigation-header__navigation-item-link" href="/browse"><span class="gem-c-layout-super-navigation-header__navigation-item-link-inner">            Menu
+</span></a>
+        <button aria-controls="super-navigation-menu" aria-expanded="false" aria-label="Show navigation menu" class="gem-c-layout-super-navigation-header__navigation-top-toggle-button" data-text-for-hide="Hide navigation menu" data-text-for-show="Show navigation menu" data-toggle-desktop-group="top" data-toggle-mobile-group="top" data-ga4-event='{"event_name":"select_content","type":"header menu bar","text":"Menu","index_section":1,"index_section_count":2,"section":"Menu"}' hidden="hidden" id="super-navigation-menu-toggle" type="button">
+          <span class="gem-c-layout-super-navigation-header__navigation-top-toggle-button-inner">Menu</span>
+</button>      </div>
+      <div id="super-navigation-menu" hidden="hidden" class="gem-c-layout-super-navigation-header__navigation-dropdown-menu">
+        <div class="govuk-grid-row gem-c-layout-super-navigation-header__navigation-items">
+
+
+            <div class="govuk-grid-column-two-thirds-from-desktop gem-c-layout-super-navigation-header__column--services-and-information">
+              <h3 class="govuk-heading-m gem-c-layout-super-navigation-header__column-header">
+                Services and information
+              </h3>
+              <ul class="gem-c-layout-super-navigation-header__navigation-second-items gem-c-layout-super-navigation-header__navigation-second-items--services-and-information">
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":1,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/benefits">Benefits</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":2,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/births-deaths-marriages">Births, death, marriages and care</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":3,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/business">Business and self-employed</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":4,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/childcare-parenting">Childcare and parenting</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":5,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/citizenship">Citizenship and living in the UK</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":6,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/justice">Crime, justice and the law</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":7,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/disabilities">Disabled people</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":8,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/driving">Driving and transport</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":9,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/education">Education and learning</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":10,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/employing-people">Employing people</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":11,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/environment-countryside">Environment and countryside</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":12,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/housing-local-services">Housing and local services</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":13,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/tax">Money and tax</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":14,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/abroad">Passports, travel and living abroad</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":15,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/visas-immigration">Visas and immigration</a>
+                      
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":1,"index_link":16,"index_section_count":3,"index_total":16,"section":"Services and information"}' href="/browse/working">Working, jobs and pensions</a>
+                      
+                    </li>
+              </ul>
+            </div>
+
+            <div class="govuk-grid-column-one-third-from-desktop gem-c-layout-super-navigation-header__column--government-activity">
+              <h3 class="govuk-heading-m gem-c-layout-super-navigation-header__column-header">
+                Government activity
+              </h3>
+              <ul class="gem-c-layout-super-navigation-header__navigation-second-items gem-c-layout-super-navigation-header__navigation-second-items--government-activity">
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link gem-c-layout-super-navigation-header__navigation-second-item-link--with-description" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":2,"index_link":1,"index_section_count":3,"index_total":6,"section":"Government activity"}' href="/government/organisations">Departments</a>
+                      <p class="gem-c-layout-super-navigation-header__navigation-second-item-description">Departments, agencies and public bodies</p>
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link gem-c-layout-super-navigation-header__navigation-second-item-link--with-description" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":2,"index_link":2,"index_section_count":3,"index_total":6,"section":"Government activity"}' href="/search/news-and-communications">News</a>
+                      <p class="gem-c-layout-super-navigation-header__navigation-second-item-description">News stories, speeches, letters and notices</p>
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link gem-c-layout-super-navigation-header__navigation-second-item-link--with-description" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":2,"index_link":3,"index_section_count":3,"index_total":6,"section":"Government activity"}' href="/search/guidance-and-regulation">Guidance and regulation</a>
+                      <p class="gem-c-layout-super-navigation-header__navigation-second-item-description">Detailed guidance, regulations and rules</p>
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link gem-c-layout-super-navigation-header__navigation-second-item-link--with-description" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":2,"index_link":4,"index_section_count":3,"index_total":6,"section":"Government activity"}' href="/search/research-and-statistics">Research and statistics</a>
+                      <p class="gem-c-layout-super-navigation-header__navigation-second-item-description">Reports, analysis and official statistics</p>
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link gem-c-layout-super-navigation-header__navigation-second-item-link--with-description" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":2,"index_link":5,"index_section_count":3,"index_total":6,"section":"Government activity"}' href="/search/policy-papers-and-consultations">Policy papers and consultations</a>
+                      <p class="gem-c-layout-super-navigation-header__navigation-second-item-description">Consultations and strategy</p>
+                    </li>
+                    <li class="gem-c-layout-super-navigation-header__dropdown-list-item">
+                      <a class="govuk-link gem-c-layout-super-navigation-header__navigation-second-item-link gem-c-layout-super-navigation-header__navigation-second-item-link--with-description" data-ga4-link='{"event_name":"navigation","type":"header menu bar","index_section":2,"index_link":6,"index_section_count":3,"index_total":6,"section":"Government activity"}' href="/search/transparency-and-freedom-of-information-releases">Transparency</a>
+                      <p class="gem-c-layout-super-navigation-header__navigation-second-item-description">Data, Freedom of Information releases and corporate reports</p>
+                    </li>
+              </ul>
+            </div>
+        </div>
+</div>      <div class="gem-c-layout-super-navigation-header__search-item">
+        <button id="super-search-menu-toggle" class="gem-c-layout-super-navigation-header__search-toggle-button" aria-controls="super-search-menu" aria-expanded="true" aria-label="Hide search menu" data-text-for-hide="Hide search menu" data-text-for-show="Show search menu" data-toggle-mobile-group="top" data-toggle-desktop-group="top" data-ga4-event='{"event_name":"select_content","type":"header menu bar","text":"Search","index_section":2,"index_section_count":2,"section":"Search"}' hidden="hidden" type="button">
+          <span class="govuk-visually-hidden">
+            Search GOV.UK
+          </span>
+          
+<svg
+  class="gem-c-layout-super-navigation-header__search-toggle-button-link-icon"
+  width="27"
+  height="27"
+  viewBox="0 0 27 27"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false">
+  <circle
+    cx="12.0161"
+    cy="11.0161"
+    r="8.51613"
+    stroke="currentColor"
+    stroke-width="3" />
+  <line
+    x1="17.8668"
+    y1="17.3587"
+    x2="26.4475"
+    y2="25.9393"
+    stroke="currentColor"
+    stroke-width="3" />
+</svg>
+
+          <span
+            aria-hidden="true"
+            class="gem-c-layout-super-navigation-header__navigation-top-toggle-close-icon">
+            &times;
+          </span>
+</button>
+        <a class="gem-c-layout-super-navigation-header__search-item-link" href="/search">
+          <span class="govuk-visually-hidden">
+            Search GOV.UK
+          </span>
+          
+<svg
+  class="gem-c-layout-super-navigation-header__search-item-link-icon"
+  width="27"
+  height="27"
+  viewBox="0 0 27 27"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false">
+  <circle
+    cx="12.0161"
+    cy="11.0161"
+    r="8.51613"
+    stroke="currentColor"
+    stroke-width="3" />
+  <line
+    x1="17.8668"
+    y1="17.3587"
+    x2="26.4475"
+    y2="25.9393"
+    stroke="currentColor"
+    stroke-width="3" />
+</svg>
+
+</a>      </div>
+      <div id="super-search-menu" hidden="hidden" class="gem-c-layout-super-navigation-header__navigation-dropdown-menu">
+        <div class="gem-c-layout-super-navigation-header__search-container gem-c-layout-super-navigation-header__search-items">
+          <h3 class="govuk-visually-hidden">
+            Search
+          </h3>
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-full">
+              <form class="gem-c-layout-super-navigation-header__search-form" id="search" data-module="ga4-search-tracker" data-ga4-search-type="header menu bar" data-ga4-search-url="/search/all" data-ga4-search-section="Search GOV.UK" data-ga4-search-index-section="3" data-ga4-search-index-section-count="3" action="/search/all" method="get" role="search" aria-label="Site-wide">
+                <div class="gem-c-search-with-autocomplete gem-c-search-with-autocomplete--large govuk-!-margin-bottom-0" data-module="gem-search-with-autocomplete" data-source-url="https://www.gov.uk/api/search/autocomplete.json" data-source-key="suggestions">
+  <div data-module="gem-toggle-input-class-on-focus" class="gem-c-search govuk-!-display-none-print gem-c-search--large gem-c-search--on-white gem-c-search--separate-label govuk-!-margin-bottom-0">
+    <label for="search-main-000cdac0" class="govuk-label govuk-label--m gem-c-layout-super-navigation-header__search-label--large-navbar">Search GOV.UK</label>
+  <div class="gem-c-search__item-wrapper">
+    <div class="js-search-input-wrapper">
+      <input enterkeyhint="search" class="gem-c-search__item gem-c-search__input js-class-toggle" id="search-main-000cdac0" name="keywords" title="Search" type="search" value="" autocorrect="off" autocapitalize="off">
+    </div>
+    <div class="gem-c-search__item gem-c-search__submit-wrapper">
+      <button class="gem-c-search__submit" type="submit" enterkeyhint="search">
+        Search
+        
+<svg
+  class="gem-c-search__icon"
+  width="27"
+  height="27"
+  viewBox="0 0 27 27"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false">
+  <circle
+    cx="12.0161"
+    cy="11.0161"
+    r="8.51613"
+    stroke="currentColor"
+    stroke-width="3" />
+  <line
+    x1="17.8668"
+    y1="17.3587"
+    x2="26.4475"
+    y2="25.9393"
+    stroke="currentColor"
+    stroke-width="3" />
+</svg>
+
+</button>    </div>
+  </div>
+</div>
+</div>
+</form>            </div>
+          </div>
+        </div>
+</div>    </nav>
+  </div>
+</div>
+</div>
+
+        
+
+</header>
+      
+  <div class="govuk-width-container">
+        
+<div class="gem-c-contextual-breadcrumbs">
+    
+<script type="application/ld+json">
+  {
+  "@context": "http://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "name": "Home",
+        "@id": "https://www.gov.uk/"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "name": "Education, training and skills",
+        "@id": "https://www.gov.uk/education"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "name": "Teaching and leadership",
+        "@id": "https://www.gov.uk/education/teaching-and-leadership"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "name": "Recruiting, inducting and managing teachers",
+        "@id": "https://www.gov.uk/education/recruiting-inducting-and-managing-teachers"
+      }
+    }
+  ]
+}
+</script>
+
+<nav data-module="ga4-link-tracker" aria-label="Breadcrumb" class="gem-c-breadcrumbs govuk-breadcrumbs govuk-!-display-none-print govuk-breadcrumbs--collapse-on-mobile">
+  <ol class="govuk-breadcrumbs__list">
+        <li class="govuk-breadcrumbs__list-item">
+          <a data-ga4-link='{"event_name":"navigation","type":"breadcrumb","index_link":"1","index_total":"4"}' class="govuk-breadcrumbs__link" href="/">Home</a>
+        </li>
+        <li class="govuk-breadcrumbs__list-item">
+          <a data-ga4-link='{"event_name":"navigation","type":"breadcrumb","index_link":"2","index_total":"4"}' class="govuk-breadcrumbs__link" href="/education">Education, training and skills</a>
+        </li>
+        <li class="govuk-breadcrumbs__list-item">
+          <a data-ga4-link='{"event_name":"navigation","type":"breadcrumb","index_link":"3","index_total":"4"}' class="govuk-breadcrumbs__link" href="/education/teaching-and-leadership">Teaching and leadership</a>
+        </li>
+        <li class="govuk-breadcrumbs__list-item">
+          <a data-ga4-link='{"event_name":"navigation","type":"breadcrumb","index_link":"4","index_total":"4"}' class="govuk-breadcrumbs__link" href="/education/recruiting-inducting-and-managing-teachers">Recruiting, inducting and managing teachers</a>
+        </li>
+  </ol>
+</nav>
+</div>
+
+    
+
+    
+
+    <main id="content" class="govuk-main-wrapper " >
+      <span id="Top"></span>
+
+        
+
+  <div class="page-title">
+
+  <div class="page-title__column page-title__heading">
+    
+<div class="gem-c-heading govuk-!-margin-bottom-6" dir="ltr">
+      <span class="govuk-caption-xl gem-c-heading__context" >
+    Guidance
+  </span>
+
+
+  <h1 class="gem-c-heading__text govuk-heading-xl">
+    Targeted retention incentive payments for school teachers
+</h1></div>
+  </div>
+
   <div class="page-title__column page-title__content">
-    <p class="gem-c-lead-paragraph govuk-!-margin-bottom-6">Eligible teachers were able to apply for payments from 2 March 2026 until 31 May 2026. You can no longer claim for the 2025 to 2026 academic year.</p>
-    <div class="gem-c-metadata gem-c-metadata--border-top govuk-!-margin-bottom-6">
-      <dl class="gem-c-metadata__list">
+
+        <p class="gem-c-lead-paragraph govuk-!-margin-bottom-6" dir="ltr">
+    Eligible chemistry, computing, mathematics and physics teachers can apply for targeted retention incentive payments from 1 March 2027.
+</p>
+
+        <div data-module="metadata" class="gem-c-metadata gem-c-metadata--border-top govuk-!-margin-bottom-6">
+    <dl class="gem-c-metadata__list">
         <dt class="gem-c-metadata__term">From:</dt>
-        <dd class="gem-c-metadata__definition"><a href="https://www.gov.uk/government/organisations/department-for-education" class="govuk-link">Department for Education</a></dd>
+        <dd class="gem-c-metadata__definition">
+          <a href='/government/organisations/department-for-education' class='govuk-link'>Department for Education</a>
+
+        </dd>
         <dt class="gem-c-metadata__term">Published:</dt>
         <dd class="gem-c-metadata__definition">4 September 2024</dd>
         <dt class="gem-c-metadata__term">Last updated:</dt>
-        <dd class="gem-c-metadata__definition">1 June 2026 — <a href="#full-publication-update-history">See all updates</a></dd>
-      </dl>
-    </div>
-  </div>
-  <div class="page-title__column page-title__sidebar"></div>
+        <dd class="gem-c-metadata__definition">
+          3 December 2026
+            &#8212;
+            <a href="#full-publication-update-history" class="govuk-!-display-none-print"
+                data-module="ga4-link-tracker"
+                data-ga4-link='{"event_name":"navigation","type":"content history","section":"Top","index_section":1}'
+              >
+              See all updates
+            </a>
+        </dd>
+    </dl>
 </div>
 
-<div class="govuk-grid-row">
-  <div class="govuk-grid-column-two-thirds">
-    <div class="published-dates-button-group">
-      <div class="govuk-!-margin-bottom-6">
-        <button class="gem-c-button__outline gem-c-button__outline--notification" type="button">Get emails about this page</button>
-      </div>
-      <div class="govuk-!-margin-bottom-6">
-        <button class="gem-c-button__outline gem-c-button__outline--print" type="button" onclick="window.print()">Print this page</button>
-      </div>
-    </div>
+  </div>
 
-    <section aria-label="Nation" class="gem-c-devolved-nations">
-      <h2 class="govuk-heading-s govuk-!-margin-bottom-0">Applies to England</h2>
-    </section>
+  <div class="page-title__column page-title__sidebar">
 
-    <div id="contents" class="gem-c-contents-list-with-body">
+
+  </div>
+</div>
+
+
+
+      <div class="govuk-grid-row gem-print-columns-none">
+          <div class="govuk-grid-column-two-thirds">
+                        <div class="published-dates-button-group">
+    
+
+  <div data-button-location="top" data-button-text-subscribe="Get emails about this page" data-button-text-unsubscribe="Stop getting emails about this page" data-module="ga4-link-tracker" class="gem-c-single-page-notification-button govuk-!-display-none-print govuk-!-margin-bottom-6">
+  <form action="/email/subscriptions/single-page/new" method="POST">
+    <input type="hidden" name="base_path" value="/guidance/targeted-retention-incentive-payments-for-school-teachers">
+    
+
+  <button class="gem-c-button__outline gem-c-button__outline--notification" type="submit" data-ga4-link='{"event_name":"navigation","type":"subscribe","index_link":1,"index_total":2,"section":"Top","url":"/email/subscriptions/single-page/new"}'>Get emails about this page</button>
+
+
+</form></div>
+
+    <div class="gem-c-print-link govuk-!-display-none-print govuk-!-margin-bottom-6">
+  
+
+  <button class="gem-c-button__outline gem-c-button__outline--print govuk-!-margin-bottom-0" type="button" rel="alternate" data-module="print-link">Print this page</button>
+
+
+</div>
+  </div>
+
+  
+
+    
+  <section data-ga4-devolved-nations-banner="England" data-module="ga4-link-tracker" data-ga4-set-indexes="" data-ga4-link='{"event_name":"navigation","type":"devolved nations banner","section":"Applies to England"}' aria-label="Nation" class="gem-c-devolved-nations">
+    <h2 class="govuk-heading-s govuk-!-margin-bottom-0">
+      Applies to England
+</h2>
+</section>
+
+    <div id="contents" data-module="contents-list-with-body" class="gem-c-contents-list-with-body">
       <div class="gem-c-contents-list-with-body__list-container">
-        <nav aria-label="Contents" class="gem-c-contents-list govuk-!-margin-bottom-4">
-          <h2 class="gem-c-contents-list__title">Contents</h2>
-          <ol class="gem-c-contents-list__list">
-            <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed"><span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span> <a class="gem-c-contents-list__link govuk-link govuk-link--no-underline" href="#what-youll-get">What you’ll get</a></li>
-            <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed"><span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span> <a class="gem-c-contents-list__link govuk-link govuk-link--no-underline" href="#eligibility-criteria">Eligibility criteria</a></li>
-            <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed"><span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span> <a class="gem-c-contents-list__link govuk-link govuk-link--no-underline" href="#payments">Payments</a></li>
-            <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed"><span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span> <a class="gem-c-contents-list__link govuk-link govuk-link--no-underline" href="#contact">Contact</a></li>
-          </ol>
-        </nav>
+          <nav data-module="ga4-link-tracker" aria-label="Contents" class="gem-c-contents-list govuk-!-margin-bottom-4">
+    <h2 class="gem-c-contents-list__title">
+      Contents
+</h2>
+    <ol class="gem-c-contents-list__list">
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":5,"index_link":1}' href="#what-youll-get">What you’ll get</a>
+        </li>
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":5,"index_link":2}' href="#when-to-apply">When to apply</a>
+        </li>
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":5,"index_link":3}' href="#eligibility-criteria">Eligibility criteria</a>
+        </li>
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":5,"index_link":4}' href="#payments">Payments</a>
+        </li>
+        <li class="gem-c-contents-list__list-item gem-c-contents-list__list-item--dashed" >
+          <span class="gem-c-contents-list__list-item-dash" aria-hidden="true"></span>
+          <a class="gem-c-contents-list__link govuk-link gem-print-force-link-styles govuk-link--no-underline" data-ga4-link='{"event_name":"select_content","section":"Contents","type":"contents list","index_total":5,"index_link":5}' href="#contact">Contact</a>
+        </li>
+    </ol>
+</nav>
       </div>
+    
+    <div data-module="govspeak" class="gem-c-govspeak govuk-!-margin-bottom-8">
+    
+      <div class="govspeak"><h2 id="what-youll-get">What you’ll get</h2>
 
-      <div class="gem-c-govspeak govuk-!-margin-bottom-8">
-        <div class="govspeak">
-<h2 id="what-youll-get">What you’ll get</h2>
-
-<p>The targeted retention incentive ranges from £3,000 to £6,000, depending on the school you teach in.</p>
+<p>The targeted retention incentive ranges from £2,000 to £6,000, depending on the school you teach in.</p>
 
 <p>Eligible teachers of the following subjects can claim a targeted retention incentive payment for teaching in eligible state-funded secondary schools:</p>
 
-<ul class="govuk-list govuk-list--bullet">
+<ul>
   <li>chemistry</li>
   <li>computing</li>
   <li>mathematics</li>
   <li>physics</li>
 </ul>
+
+<h2 id="when-to-apply">When to apply</h2>
+
+<p>Applications open during a set application window, with dates confirmed each academic year.</p>
+
+<p>In the 2026 to 2027 academic year, you will be able to claim from 1 March 2027 to 31 May 2027. Your claim will be verified by <abbr title="Department for Education">DfE</abbr> from April 2027 onwards.</p>
+
+<p>You will not be able to make a claim for a specific year once the application window for that year has closed.</p>
 
 <h2 id="eligibility-criteria">Eligibility criteria</h2>
 
@@ -88,52 +682,67 @@
 
 <h3 id="school-eligibility-and-payment-amount">School eligibility and payment amount</h3>
 
-<p>Targeted retention incentive payments are offered to teachers in schools identified as having a high need for teachers.</p>
+<p>We are introducing a new school targeting approach which targets schools most in need nationally based on pupil deprivation and attainment.</p>
+
+<p>You can see which schools are eligible in the 2026 to 2027 academic year below. For the 2026 to 2027 academic year only, teachers in schools which were previously eligible are guaranteed a transitional payment of half the value they received previously.</p>
+
+<p><span class="gem-c-attachment-link">
+  <a class="govuk-link" href="https://assets.publishing.service.gov.uk/media/6ac7c3ddf1ba855cc196a9a8/Targeted_retention_incentive_eligible_and_ineligible_schools.xlsx">List of eligible and non-eligible schools for targeted retention incentive payment</a>  (<span class="gem-c-attachment-link__attribute">MS Excel Spreadsheet</span>, <span class="gem-c-attachment-link__attribute">312 KB</span>)</span></p>
+
+<p>We have produced a <span class="gem-c-attachment-link">
+  <a class="govuk-link" href="https://assets.publishing.service.gov.uk/media/6ac7c402b016250bca013ac4/Targeted_retention_incentive_for_school_teachers_methodology.pdf">methodology document</a>  (<span class="gem-c-attachment-link__attribute"><abbr title="Portable Document Format" class="gem-c-attachment-link__abbr">PDF</abbr></span>, <span class="gem-c-attachment-link__attribute">113 KB</span>, <span class="gem-c-attachment-link__attribute">2 pages</span>)</span> that explains our school targeting approach.</p>
+
+<h3 id="years-in-teaching">Years in teaching</h3>
+
+<p>You must be in your first 5 years of teaching as a qualified teacher to claim.</p>
+
+<p>This means you must have obtained qualified teacher status (<abbr title="qualified teacher status">QTS</abbr>) or qualified teacher learning and skills (<abbr title="qualified teacher learning and skills">QTLS</abbr>) status in one of these academic years:</p>
+
+<ul>
+  <li>2021 to 2022</li>
+  <li>2022 to 2023</li>
+  <li>2023 to 2024</li>
+  <li>2024 to 2025</li>
+  <li>2025 to 2026</li>
+</ul>
+
+<p>The academic year normally runs from 1 September to 31 August.</p>
 
 <h3 id="qualifications">Qualifications</h3>
 
 <p>To claim, you must have completed at least one of the following:</p>
 
-<ul class="govuk-list govuk-list--bullet">
+<ul>
   <li>an initial teacher training course specialising in mathematics, physics, chemistry or computing</li>
-  <li>a UK undergraduate or postgraduate degree related to mathematics, physics, chemistry or computing on the JACS 3.0 principal subject codes or with a relevant <span class="gem-c-attachment-link"><a class="govuk-link" href="https://assets.publishing.service.gov.uk/media/66d739a79084b18b95709f78/LUP-JACS3_and_HECoS_codes_updated.ods">higher education classification of subjects (HECoS) code</a>  (<span class="gem-c-attachment-link__attribute"><abbr title="OpenDocument Spreadsheet" class="gem-c-attachment-link__abbr">ODS</abbr></span>, <span class="gem-c-attachment-link__attribute">9.25 KB</span>)</span></li>
+  <li>a UK undergraduate or postgraduate degree related to mathematics, physics, chemistry or computing on the JACS 3.0 principal subject codes or with a relevant <span class="gem-c-attachment-link">
+  <a class="govuk-link" href="https://assets.publishing.service.gov.uk/media/66d739a79084b18b95709f78/LUP-JACS3_and_HECoS_codes_updated.ods">higher education classification of subjects (HECoS) code</a>  (<span class="gem-c-attachment-link__attribute"><abbr title="OpenDocument Spreadsheet" class="gem-c-attachment-link__abbr">ODS</abbr></span>, <span class="gem-c-attachment-link__attribute">9.25 KB</span>)</span>
+</li>
   <li>an equivalent non-UK degree</li>
 </ul>
 
-<p>We check your eligibility using the subject of your initial teacher training (<abbr title="initial teacher training">ITT</abbr>) or degree, not the subject you currently teach. If you teach chemistry, computing, mathematics or physics but your <abbr title="initial teacher training">ITT</abbr> and degree were in a different subject, you’re not eligible.</p>
-
-<p>If you were awarded qualified teacher status (<abbr title="qualified teacher status">QTS</abbr>) through assessment only or overseas recognition in an eligible academic year, you’ll be eligible if you completed one of these qualifications.</p>
-
-<h3 id="qts-and-qtls"><abbr title="qualified teacher status">QTS</abbr> and <abbr title="qualified teacher learning and skills">QTLS</abbr></h3>
+<h3 id="qts-and-qtls">
+<abbr title="qualified teacher status">QTS</abbr> and <abbr title="qualified teacher learning and skills">QTLS</abbr>
+</h3>
 
 <p>You must have either:</p>
 
-<ul class="govuk-list govuk-list--bullet">
+<ul>
   <li><a href="https://www.gov.uk/guidance/qualified-teacher-status-qts">qualified teacher status (<abbr title="qualified teacher status">QTS</abbr>)</a></li>
-  <li><a href="https://www.gov.uk/guidance/qualified-teacher-status-qts#qualified-teacher-learning-and-skills-qtls">qualified teacher learning and skills (<abbr title="qualified teacher learning and skills">QTLS</abbr>)</a> status and membership of the Society for Education and Training</li>
+  <li>
+<a href="https://www.gov.uk/guidance/qualified-teacher-status-qts#qualified-teacher-learning-and-skills-qtls">qualified teacher learning and skills (<abbr title="qualified teacher learning and skills">QTLS</abbr>)</a> status and membership of the Society for Education and Training</li>
 </ul>
-
-<p>You must have been awarded qualified teacher status (QTS) within the last 5 years to be eligible for a payment. </p>
 
 <h3 id="employment">Employment</h3>
 
-<p>You must be employed as a teacher in a state-funded secondary school (or middle-deemed secondary school) in England when you apply for the payment. State-funded schools include:</p>
+<p>You must be primarily employed as a teacher in an eligible state-funded secondary or special school in England when you apply for the payment. </p>
 
-<ul class="govuk-list govuk-list--bullet">
-  <li>local-authority-maintained secondary schools</li>
-  <li>academies, free schools or multi-academy trusts</li>
-  <li>local-authority-maintained or non-maintained special schools</li>
-</ul>
-
-<p>If you’re employed by a 16-to-19-only academy or school, you should check your eligibility for the <a href="https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-fe-teachers">targeted retention incentive for further education (<abbr title="further education">FE</abbr>) teachers</a>.</p>
-
-<p>You must have spent at least 50% of your contracted hours allocated to teaching one or more of the eligible subjects at the time of the application.</p>
+<p>You must have at least 50% of your contracted teaching hours allocated to one or more of the eligible subjects at the time of the application.</p>
 
 <h3 id="supply-and-independent-school-teachers">Supply and independent school teachers</h3>
 
 <p>If you’re a supply teacher, to be eligible for this payment, you must:</p>
 
-<ul class="govuk-list govuk-list--bullet">
+<ul>
   <li>be employed directly by the school</li>
   <li>have been working for at least one term before applying</li>
 </ul>
@@ -150,7 +759,7 @@
 
 <p>You’re still eligible if you have some statutory breaks in your normal employment such as:</p>
 
-<ul class="govuk-list govuk-list--bullet">
+<ul>
   <li>sickness</li>
   <li>maternity, paternity, parental or adoption leave</li>
 </ul>
@@ -161,7 +770,7 @@
 
 <p>You must not currently be subject to any:</p>
 
-<ul class="govuk-list govuk-list--bullet">
+<ul>
   <li>formal performance measures as a result of continuous poor teaching standards</li>
   <li>disciplinary action</li>
 </ul>
@@ -172,7 +781,7 @@
 
 <p>If you’re eligible for both the targeted retention incentive for <abbr title="further education">FE</abbr> teachers and the targeted retention incentive for school teachers, you can only claim one of these additional payments in the same academic year.</p>
 
-<p>However, if you’re eligible to&nbsp;<a href="https://www.gov.uk/guidance/teachers-claim-back-your-student-loan-repayments">claim back your student loan repayments</a>, you’ll be able to claim these as well as a targeted retention incentive payment.</p>
+<p>However, if you’re eligible to <a href="https://www.gov.uk/guidance/teachers-claim-back-your-student-loan-repayments">claim back your student loan repayments</a>, you’ll be able to claim these as well as a targeted retention incentive payment.</p>
 
 <h3 id="taxable-income-and-national-insurance">Taxable income and National Insurance</h3>
 
@@ -190,13 +799,472 @@
 
 <p>For any queries about targeted retention incentive payments, email:<br>
 <a href="mailto:schools-targeted.retention-incentive@education.gov.uk">schools-targeted.retention-incentive@education.gov.uk</a>.</p>
-        </div>
 
-        
+</div>
+        <div data-module="metadata" class="gem-c-metadata gem-c-metadata--border-top">
+      <h2 class="govuk-visually-hidden">Updates to this page</h2>
+    <dl class="gem-c-metadata__list">
+        <dt class="gem-c-metadata__term">Last updated:</dt>
+        <dd class="gem-c-metadata__definition">
+          3 December 2026
+            <div class="gem-c-metadata__details-wrapper">
+              <details class="gem-c-details govuk-details gem-c-details--small govuk-!-margin-bottom-3" title="Show all updates">
+  <summary class="govuk-details__summary" data-module="ga4-event-tracker" data-ga4-event='{"event_name":"select_content","type":"content history","text":"Show all updates","section":"Foot","index_section":2}' data-ga4-expandable="true">
+    <span class="govuk-details__summary-text">
+      Show all updates
+</span></summary>  <div class="govuk-details__text">
+    
+                <ol class="gem-c-metadata__change-history" id="full-publication-update-history">
+                    <li class="gem-c-metadata__change-history-item">
+                      <time class="gem-c-metadata__change-date" datetime="2026-12-03T09:30:02Z">3 December 2026</time>
+                      <p class="gem-c-metadata__change-note">Updated with application details and eligibility criteria for the 1 March 2027 to 31 May 2027 application window. Updated &#39;List of eligible and non-eligible schools for targeted retention incentive payment&#39; and methodology document for the same period.</p>
+                    </li>
+                    <li class="gem-c-metadata__change-history-item">
+                      <time class="gem-c-metadata__change-date" datetime="2026-06-01T11:09:22Z">1 June 2026</time>
+                      <p class="gem-c-metadata__change-note">Updated to reflect that the claim window has now closed.</p>
+                    </li>
+                    <li class="gem-c-metadata__change-history-item">
+                      <time class="gem-c-metadata__change-date" datetime="2026-03-02T09:30:00Z">2 March 2026</time>
+                      <p class="gem-c-metadata__change-note">Updated to state that applications are open to apply for a targeted retention incentive payment until 31 May 2026.</p>
+                    </li>
+                    <li class="gem-c-metadata__change-history-item">
+                      <time class="gem-c-metadata__change-date" datetime="2025-09-25T09:00:01Z">25 September 2025</time>
+                      <p class="gem-c-metadata__change-note">Updated to add application window dates for the targeted retention incentive in academic year 2025 to 2026.</p>
+                    </li>
+                    <li class="gem-c-metadata__change-history-item">
+                      <time class="gem-c-metadata__change-date" datetime="2025-04-01T08:00:09Z">1 April 2025</time>
+                      <p class="gem-c-metadata__change-note">Updated to reflect the end of the claim period for the academic year 2024 to 2025 and details for the new 2025 to 2026 claim period. Also removed the references to early career payments as this incentive is no longer available</p>
+                    </li>
+                    <li class="gem-c-metadata__change-history-item">
+                      <time class="gem-c-metadata__change-date" datetime="2024-10-14T11:01:13Z">14 October 2024</time>
+                      <p class="gem-c-metadata__change-note">Applications for the 2024 to 2025 academic year are now open. We have updated the page to reflect this, and updated the list of eligible schools.</p>
+                    </li>
+                    <li class="gem-c-metadata__change-history-item">
+                      <time class="gem-c-metadata__change-date" datetime="2024-10-01T08:30:05Z">1 October 2024</time>
+                      <p class="gem-c-metadata__change-note">Updated to clarify that eligible teachers can claim for the 2024 to 2025 academic year from 14 October 2024.</p>
+                    </li>
+                    <li class="gem-c-metadata__change-history-item">
+                      <time class="gem-c-metadata__change-date" datetime="2024-09-06T10:26:58Z">6 September 2024</time>
+                      <p class="gem-c-metadata__change-note">Updated the email address for queries about  targeted retention incentive payments.</p>
+                    </li>
+                    <li class="gem-c-metadata__change-history-item">
+                      <time class="gem-c-metadata__change-date" datetime="2024-09-03T23:00:00Z">4 September 2024</time>
+                      <p class="gem-c-metadata__change-note">First published.</p>
+                    </li>
+                </ol>
+
+  </div>
+</details>            </div>
+        </dd>
+    </dl>
+</div>
+
+</div>
+    
+<div class="published-dates-button-group">
+  <h2 class="govuk-visually-hidden">
+      Sign up for emails or print this page
+  </h2>
+
+  <div data-button-location="bottom" data-button-text-subscribe="Get emails about this page" data-button-text-unsubscribe="Stop getting emails about this page" data-module="ga4-link-tracker" class="gem-c-single-page-notification-button govuk-!-display-none-print govuk-!-margin-bottom-3">
+  <form action="/email/subscriptions/single-page/new" method="POST">
+    <input type="hidden" name="base_path" value="/guidance/targeted-retention-incentive-payments-for-school-teachers">
+    
+
+  <button class="gem-c-button__outline gem-c-button__outline--notification" type="submit" data-ga4-link='{"event_name":"navigation","type":"subscribe","index_link":2,"index_total":2,"section":"Footer","url":"/email/subscriptions/single-page/new"}'>Get emails about this page</button>
+
+
+</form></div>
+  <div class="gem-c-print-link govuk-!-display-none-print govuk-!-margin-bottom-8">
+  
+
+  <button class="gem-c-button__outline gem-c-button__outline--print govuk-!-margin-bottom-0" type="button" rel="alternate" data-module="print-link">Print this page</button>
+
+
+</div>
+</div>
+
+
+      <div data-sticky-element class="gem-c-contents-list-with-body__link-wrapper">
+        <div class="gem-c-contents-list-with-body__link-container">
+          
+<a class="govuk-link gem-c-back-to-top-link govuk-!-display-none-print" href="#contents">
+    <svg class="gem-c-back-to-top-link__icon" xmlns="http://www.w3.org/2000/svg" width="13" height="17" viewBox="0 0 13 17" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M6.5 0L0 6.5 1.4 8l4-4v12.7h2V4l4.3 4L13 6.4z" />
+    </svg>
+    Contents
+</a>
+        </div>
+      </div>
+</div>
+
+          </div>
+
+          <div class="govuk-grid-column-one-third">
+                        
+<div class="gem-c-contextual-sidebar govuk-!-display-none-print">
+
+      <div data-module="ga4-link-tracker" class="gem-c-related-navigation govuk-!-display-none-print">
+      <h2 id="related-nav-related_items-47089add"
+          class="gem-c-related-navigation__main-heading"
+          >
+        Related content
+      </h2>
+
+
+
+      <nav class="gem-c-related-navigation__nav-section"
+     aria-labelledby="related-nav-collections-47089add"
+     data-module="gem-toggle">
+
+    <h3 id="related-nav-collections-47089add" class="gem-c-related-navigation__sub-heading gem-c-related-navigation__sub-heading--sidebar" data-track-count="sidebarRelatedItemSection">Collection</h3>
+
+  <ul class="gem-c-related-navigation__link-list">
+        <li class="gem-c-related-navigation__link"><a class="govuk-link govuk-link gem-c-related-navigation__section-link govuk-link gem-c-related-navigation__section-link--sidebar" data-ga4-link='{"event_name":"navigation","type":"related content","index_section":"1","index_link":"1","index_section_count":"1","index_total":"1","section":"Collection"}' href="/government/collections/additional-payments-for-teaching-eligibility-and-payment-details">Additional payments for teaching: eligibility and payment details</a></li>
+
+  </ul>
+</nav>
+
+</div>
+
+
+</div>
+
+
+          </div>
       </div>
 
-      
+        <div class="govuk-grid-row gem-print-columns-none">
+          <div class="govuk-grid-column-two-thirds">
+                      
+  <div class="gem-c-contextual-footer govuk-!-display-none-print" dir="ltr">
+      <div data-module="ga4-link-tracker" class="gem-c-related-navigation govuk-!-display-none-print">
+
+
+
+      <nav class="gem-c-related-navigation__nav-section"
+     aria-labelledby="related-nav-topics-b55ff69f"
+     data-module="gem-toggle">
+
+    <h2 id="related-nav-topics-b55ff69f" class="gem-c-related-navigation__sub-heading gem-c-related-navigation__sub-heading--footer" data-track-count="footerRelatedItemSection">Explore the topic</h2>
+
+  <ul class="gem-c-related-navigation__link-list">
+        <li class="gem-c-related-navigation__link"><a class="govuk-link govuk-link gem-c-related-navigation__section-link govuk-link gem-c-related-navigation__section-link--footer" data-ga4-link='{"event_name":"navigation","type":"contextual footer","index_section":"1","index_link":"1","index_section_count":"1","index_total":"1","section":"Explore the topic"}' href="/education/recruiting-inducting-and-managing-teachers">Recruiting, inducting and managing teachers</a></li>
+
+  </ul>
+</nav>
+
+</div>
+</div>
+
+
+          </div>
+        </div>
+    </main>
+    
+  </div>
+
+
+      <div class="govuk-width-container">
+          
+<div data-module="feedback ga4-event-tracker" class="gem-c-feedback govuk-!-display-none-print">
+  
+<div class="gem-c-feedback__prompt gem-c-feedback__js-show js-prompt" tabindex="-1">
+  <div class="gem-c-feedback__prompt-content">
+    <div class="gem-c-feedback__prompt-questions js-prompt-questions" hidden>
+      <div class="gem-c-feedback__prompt-question-answer">
+        <h2 class="gem-c-feedback__prompt-question">Is this page useful?</h2>
+        <ul class="gem-c-feedback__option-list">
+          <li class="gem-c-feedback__option-list-item govuk-visually-hidden" hidden>
+            <a class="gem-c-feedback__prompt-link" role="button" hidden="hidden" href="/contact/govuk">
+              Maybe
+</a>          </li>
+          <li class="gem-c-feedback__option-list-item">
+            <button class="govuk-button gem-c-feedback__prompt-link js-page-is-useful" data-ga4-event='{"event_name":"form_submit","type":"feedback","text":"Yes","section":"Is this page useful?","tool_name":"Is this page useful?"}'>
+              Yes <span class="govuk-visually-hidden">this page is useful</span>
+</button>          </li>
+          <li class="gem-c-feedback__option-list-item">
+
+            <button class="govuk-button gem-c-feedback__prompt-link js-toggle-form js-page-is-not-useful" aria-controls="page-is-not-useful" data-ga4-event='{"event_name":"form_submit","type":"feedback","text":"No","section":"Is this page useful?","tool_name":"Is this page useful?"}'>
+              No <span class="govuk-visually-hidden">this page is not useful</span>
+</button>          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gem-c-feedback__prompt-questions gem-c-feedback__prompt-success js-prompt-success" role="alert" hidden>
+      Thank you for your feedback
+    </div>
+
+    <div class="gem-c-feedback__prompt-questions gem-c-feedback__prompt-questions--something-is-wrong js-prompt-questions" hidden>
+      <button class="govuk-button gem-c-feedback__prompt-link js-toggle-form js-something-is-wrong" aria-controls="something-is-wrong" data-ga4-event='{"event_name":"form_submit","type":"feedback","text":"Report a problem with this page","section":"Is this page useful?","tool_name":"Is this page useful?"}'>
+        Report a problem with this page
+</button>    </div>
+  </div>
+</div>
+
+  <form action="/contact/govuk/problem_reports"
+  id="something-is-wrong"
+  class="gem-c-feedback__form js-feedback-form"
+  method="post"
+  hidden>
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <div class="gem-c-feedback__error-summary gem-c-feedback__js-show js-errors" tabindex="-1" hidden></div>
+
+      <input type="hidden" name="url" value="https://www.gov.uk/guidance/targeted-retention-incentive-payments-for-school-teachers">
+
+      <h2 class="gem-c-feedback__form-heading">Help us improve GOV.UK</h2>
+      <p id="feedback_explanation" class="gem-c-feedback__form-paragraph">Do not include personal or financial information like your National Insurance number or credit card details.</p>
+
+      <div class="govuk-visually-hidden" aria-hidden="true">
+        <label for="giraffe">This field is for robots only. Please leave blank</label>
+        <input id="giraffe" name="giraffe" type="text" pattern=".{0}" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="gem-c-textarea govuk-form-group govuk-!-margin-bottom-6">
+    
+  <label for="textarea-a420f7ec" class="gem-c-label govuk-label">What were you doing?</label>
+
+
+
+
+
+  <textarea name="what_doing" class="govuk-textarea" id="textarea-a420f7ec" rows="3" spellcheck="true" aria-describedby="feedback_explanation">
+</textarea>
+     
+</div>
+
+      <div class="gem-c-textarea govuk-form-group govuk-!-margin-bottom-6">
+    
+  <label for="textarea-0930ebb0" class="gem-c-label govuk-label">What went wrong?</label>
+
+
+
+
+
+  <textarea name="what_wrong" class="govuk-textarea" id="textarea-0930ebb0" rows="3" spellcheck="true">
+</textarea>
+     
+</div>
+
+
+      <div class="gem-c-feedback__button-wrapper">
+        
+
+  <button class="gem-c-button govuk-button govuk-!-margin-bottom-6" type="submit" data-ga4-event='{"event_name":"form_submit","type":"feedback","text":"Send","section":"Help us improve GOV.UK","tool_name":"Help us improve GOV.UK"}'>Send</button>
+
+
+
+        
+
+  <button class="gem-c-button govuk-button gem-c-button--secondary-quiet govuk-!-margin-bottom-0 js-close-form" type="submit" aria-controls="something-is-wrong">Cancel</button>
+
+
+      </div>
+    </div>
+  </div>
+</form>
+
+
+ <script nonce="NL4NFTiNEvmyy+AXF6ouMw==">
+//<![CDATA[
+  document.addEventListener("DOMContentLoaded", function () {
+    var input = document.querySelector("#giraffe"),
+      form = document.querySelector("#something-is-wrong")
+
+    form.addEventListener("submit", spamCapture);
+
+    function spamCapture(e) {
+      if (input.value.length !== 0) return;
+      e.preventDefault();
+    }
+  });
+
+//]]>
+</script>
+  <div id="page-is-not-useful" class="gem-c-feedback__form gem-c-feedback__form--email gem-c-feedback__js-show js-feedback-form">
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds" id="survey-wrapper">
+      <div class="gem-c-feedback__error-summary js-errors" tabindex="-1" hidden></div>
+
+      <h2 class="gem-c-feedback__form-heading">Help us improve GOV.UK</h2>
+      <p id="survey_explanation" class="gem-c-feedback__form-paragraph">
+        To help us improve GOV.UK, we’d like to know more about your visit today.
+        <a href="https://www.smartsurvey.co.uk/s/gov-uk-banner/?c=no-js" class="govuk-link" target="_blank" rel="noopener noreferrer external">Please fill in this survey (opens in a new tab<noscript> and requires JavaScript</noscript>)</a>.
+      </p>
+
+      <div class="gem-c-feedback__close">
+        
+
+  <button class="gem-c-button govuk-button gem-c-button--secondary-quiet govuk-!-margin-bottom-6 js-close-form" type="submit" aria-controls="page-is-not-useful">Cancel</button>
+
+
+      </div>
     </div>
   </div>
 </div>
-{% endblock %}
+
+</div>
+      </div>
+
+        <footer data-module="ga4-link-tracker" class="gem-c-layout-footer govuk-footer">
+  <div class="govuk-width-container">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+      role="presentation"
+      viewBox="0 0 64 60"
+      height="30"
+      width="32"
+      fill="currentcolor"
+      class="govuk-footer__crown">
+      <g>
+        <circle cx="20" cy="17.6" r="3.7"></circle>
+        <circle cx="10.2" cy="23.5" r="3.7"></circle>
+        <circle cx="3.7" cy="33.2" r="3.7"></circle>
+        <circle cx="31.7" cy="30.6" r="3.7"></circle>
+        <circle cx="43.3" cy="17.6" r="3.7"></circle>
+        <circle cx="53.2" cy="23.5" r="3.7"></circle>
+        <circle cx="59.7" cy="33.2" r="3.7"></circle>
+        <circle cx="31.7" cy="30.6" r="3.7"></circle>
+        <path d="M33.1,9.8c.2-.1.3-.3.5-.5l4.6,2.4v-6.8l-4.6,1.5c-.1-.2-.3-.3-.5-.5l1.9-5.9h-6.7l1.9,5.9c-.2.1-.3.3-.5.5l-4.6-1.5v6.8l4.6-2.4c.1.2.3.3.5.5l-2.6,8c-.9,2.8,1.2,5.7,4.1,5.7h0c3,0,5.1-2.9,4.1-5.7l-2.6-8ZM37,37.9s-3.4,3.8-4.1,6.1c2.2,0,4.2-.5,6.4-2.8l-.7,8.5c-2-2.8-4.4-4.1-5.7-3.8.1,3.1.5,6.7,5.8,7.2,3.7.3,6.7-1.5,7-3.8.4-2.6-2-4.3-3.7-1.6-1.4-4.5,2.4-6.1,4.9-3.2-1.9-4.5-1.8-7.7,2.4-10.9,3,4,2.6,7.3-1.2,11.1,2.4-1.3,6.2,0,4,4.6-1.2-2.8-3.7-2.2-4.2.2-.3,1.7.7,3.7,3,4.2,1.9.3,4.7-.9,7-5.9-1.3,0-2.4.7-3.9,1.7l2.4-8c.6,2.3,1.4,3.7,2.2,4.5.6-1.6.5-2.8,0-5.3l5,1.8c-2.6,3.6-5.2,8.7-7.3,17.5-7.4-1.1-15.7-1.7-24.5-1.7h0c-8.8,0-17.1.6-24.5,1.7-2.1-8.9-4.7-13.9-7.3-17.5l5-1.8c-.5,2.5-.6,3.7,0,5.3.8-.8,1.6-2.3,2.2-4.5l2.4,8c-1.5-1-2.6-1.7-3.9-1.7,2.3,5,5.2,6.2,7,5.9,2.3-.4,3.3-2.4,3-4.2-.5-2.4-3-3.1-4.2-.2-2.2-4.6,1.6-6,4-4.6-3.7-3.7-4.2-7.1-1.2-11.1,4.2,3.2,4.3,6.4,2.4,10.9,2.5-2.8,6.3-1.3,4.9,3.2-1.8-2.7-4.1-1-3.7,1.6.3,2.3,3.3,4.1,7,3.8,5.4-.5,5.7-4.2,5.8-7.2-1.3-.2-3.7,1-5.7,3.8l-.7-8.5c2.2,2.3,4.2,2.7,6.4,2.8-.7-2.3-4.1-6.1-4.1-6.1h10.6,0Z"></path>
+      </g>
+    </svg>
+      <div class="govuk-footer__navigation">
+            <div class="govuk-grid-column-two-thirds govuk-!-display-none-print">
+              <h2 class="govuk-footer__heading govuk-heading-m">Services and information</h2>
+                <ul class="govuk-footer__list govuk-footer__list--columns-2">
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"1","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/benefits">Benefits</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"2","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/births-deaths-marriages">Births, death, marriages and care</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"3","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/business">Business and self-employed</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"4","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/childcare-parenting">Childcare and parenting</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"5","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/citizenship">Citizenship and living in the UK</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"6","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/justice">Crime, justice and the law</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"7","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/disabilities">Disabled people</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"8","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/driving">Driving and transport</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"9","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/education">Education and learning</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"10","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/employing-people">Employing people</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"11","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/environment-countryside">Environment and countryside</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"12","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/housing-local-services">Housing and local services</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"13","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/tax">Money and tax</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"14","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/abroad">Passports, travel and living abroad</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"15","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/visas-immigration">Visas and immigration</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"16","index_section":"1","index_section_count":"5","index_total":"16","section":"Services and information"}' href="/browse/working">Working, jobs and pensions</a>
+                      </li>
+                </ul>
+            </div>
+            <div class="govuk-grid-column-one-third govuk-!-display-none-print">
+              <h2 class="govuk-footer__heading govuk-heading-m">Government activity</h2>
+                <ul class="govuk-footer__list govuk-footer__list--columns-1">
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"1","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/government/organisations">Departments</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"2","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/search/news-and-communications">News</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"3","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/search/guidance-and-regulation">Guidance and regulation</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"4","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/search/research-and-statistics">Research and statistics</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"5","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/search/policy-papers-and-consultations">Policy papers and consultations</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"6","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/search/transparency-and-freedom-of-information-releases">Transparency</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"7","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/government/how-government-works">How government works</a>
+                      </li>
+                      <li class="govuk-footer__list-item">
+                        <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"8","index_section":"2","index_section_count":"5","index_total":"8","section":"Government activity"}' href="/government/get-involved">Get involved</a>
+                      </li>
+                </ul>
+            </div>
+      </div>
+
+      <hr class="govuk-footer__section-break govuk-!-display-none-print">
+    <div class="govuk-footer__meta">
+      <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+          <h2 class="govuk-visually-hidden">Support links</h2>
+          <ul class="govuk-footer__inline-list govuk-!-display-none-print">
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"1","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/help">Help</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"2","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/help/privacy-notice">Privacy</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"3","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/help/cookies">Cookies</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"4","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/help/accessibility-statement">Accessibility statement</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"5","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/contact">Contact</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"6","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/help/terms-conditions">Terms and conditions</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" lang="cy" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"7","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/cymraeg">Rhestr o Wasanaethau Cymraeg</a>
+              </li>
+              <li class="govuk-footer__inline-list-item">
+                <a class="govuk-footer__link" data-ga4-link='{"event_name":"navigation","type":"footer","index_link":"8","index_section":"3","index_section_count":"5","index_total":"8","section":"Support links"}' href="/government/organisations/government-digital-service">Government Digital Service</a>
+              </li>
+          </ul>
+          <svg aria-hidden="true" focusable="false" class="govuk-footer__licence-logo" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 483.2 195.7" height="17" width="41">
+            <path
+              fill="currentColor"
+              d="M421.5 142.8V.1l-50.7 32.3v161.1h112.4v-50.7zm-122.3-9.6A47.12 47.12 0 0 1 221 97.8c0-26 21.1-47.1 47.1-47.1 16.7 0 31.4 8.7 39.7 21.8l42.7-27.2A97.63 97.63 0 0 0 268.1 0c-36.5 0-68.3 20.1-85.1 49.7A98 98 0 0 0 97.8 0C43.9 0 0 43.9 0 97.8s43.9 97.8 97.8 97.8c36.5 0 68.3-20.1 85.1-49.7a97.76 97.76 0 0 0 149.6 25.4l19.4 22.2h3v-87.8h-80l24.3 27.5zM97.8 145c-26 0-47.1-21.1-47.1-47.1s21.1-47.1 47.1-47.1 47.2 21 47.2 47S123.8 145 97.8 145" />
+          </svg>
+          <span
+            class="govuk-footer__licence-description"
+            data-ga4-link='{"event_name":"navigation","section":"Licence","index_section":"4","index_link":"1","index_section_count":"5","text":"Open Government Licence v3.0","index_total":"1","type":"footer"}'>
+            All content is available under the <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">Open Government Licence v3.0</a>, except where otherwise stated
+          </span>
+      </div>
+      <div
+        class="govuk-footer__meta-item"
+        data-ga4-link='{"event_name":"navigation","section":"Copyright","index_section":"5","index_link":"1","index_section_count":"5","text":"© Crown copyright","index_total":"1","type":"footer"}'>
+        <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">© Crown copyright</a>
+      </div>
+    </div>
+  </div>
+</footer>
+    <script src="/assets/frontend/application-208841b3aa62ba292e2a25e0c95c2c418c34879328941eea529b725eb61075a1.js" type="module"></script>
+</body></html>
