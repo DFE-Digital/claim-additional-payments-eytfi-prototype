@@ -5,12 +5,12 @@
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 {% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
 
-{% set pageName = "Confirm your details and complete your claim" %}
+{% set pageName = "Enter your National Insurance number" %}
 
 {% block pageBeforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/bank-details"
+    href: "javascript:history.back()"
   }) }}
 {% endblock %}
 
@@ -23,7 +23,7 @@
       <div class="govuk-form-group">
         <h1 class="govuk-label-wrapper"><label for="claim-national-insurance-number-field" class="govuk-label govuk-label--l">Enter your National Insurance number</label></h1>
         <div class="govuk-hint" id="claim-national-insurance-number-hint"> It’s on your National Insurance card, benefit letter, payslip or P60. For example ‘QQ123456C’. </div>
-        <input id="claim-national-insurance-number-field" class="govuk-input govuk-input--width-10" aria-describedby="claim-national-insurance-number-hint" spellcheck="false" autocomplete="off" type="text" value="" name="claim[national_insurance_number]">
+        <input id="claim-national-insurance-number-field" class="govuk-input govuk-input--width-10" aria-describedby="claim-national-insurance-number-hint" spellcheck="false" autocomplete="off" type="text" value="{{ (data['claim'] or {})['national_insurance_number'] }}" name="claim[national_insurance_number]">
       </div>
       <button type="submit" formnovalidate="formnovalidate" class="govuk-button" data-module="govuk-button" data-prevent-double-click="true" data-govuk-button-init="">Continue</button>
     </form>

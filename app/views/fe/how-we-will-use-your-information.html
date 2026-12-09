@@ -8,7 +8,7 @@
 {% block pageBeforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/accept-payment"
+    href: "/fe/accept-payment"
   }) }}
 {% endblock %}
 
@@ -41,6 +41,7 @@
     </p>
 
     <ul class="govuk-list govuk-list--bullet">
+      <li>National Insurance number</li>
       <li>home address</li>
       <li>gender as it appears in payroll</li>
       <li>bank account details</li>
@@ -57,7 +58,7 @@
        
       {{ govukButton({
         text: "Continue",
-        href: "/fe/check_answers_address"
+        href: "/fe/check_answers_ni"
       }) }}
       
     {% endif %}
