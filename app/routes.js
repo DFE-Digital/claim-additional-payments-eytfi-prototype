@@ -827,10 +827,10 @@ router.post('/schools/teacher-auth-record-match', (req, res) => {
   const teacherAuthRecordMatch = req.session.data.teacherAuthRecordMatch;
 
   if (teacherAuthRecordMatch === 'matched') {
-
-    req.session.data.success = 'Your details have been found'
-
-    return res.redirect('data_returned')
+    // Record found: use the same qualification step as the One Login scenarios.
+    // If they gave their NI number to find their record, ask them to confirm it later; otherwise ask them to enter it.
+    req.session.data.niQuestion = req.session.data.hasNationalInsuranceNumber === 'yes' ? 'confirm' : 'enter'
+    return res.redirect('prototype_qualification')
   }
 
   else if (teacherAuthRecordMatch === 'matched-qualification-ineligible') {
@@ -1043,6 +1043,24 @@ router.post('/schools/data_returned_qualifications_international', (req, res) =>
 
 // Prototype-only: choose the single or multiple upload flow for international degrees
 router.post('/schools/prototype_upload_flow', (req, res) => {
+  // Single upload asks for the degree subject first
+  if (req.session.data.uploadFlow !== 'multi') {
+    return res.redirect('/schools/international_degree_subject')
+  }
+  res.redirect('/schools/data_returned_qualifications_international')
+})
+
+// Single upload: international degree subject. Only chemistry, computing, maths and physics are eligible.
+router.post('/schools/international_degree_subject', (req, res) => {
+  const subject = req.session.data.intDegreeSubject
+  if (!subject) {
+    return res.redirect('/schools/international_degree_subject')
+  }
+  if (subject === 'Another subject') {
+    return res.redirect('/schools/ineligible_international_subject')
+  }
+  // Pre-fill the Subject field on the 'Add an international degree' page
+  req.session.data.intSubject = subject
   res.redirect('/schools/data_returned_qualifications_international')
 })
 

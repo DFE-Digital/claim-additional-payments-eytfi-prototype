@@ -1,0 +1,47 @@
+{% extends "layouts/main_schools.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% set pageName = "What subject is your international degree in?" %}
+
+{# Single upload flow: asked before the 'Add an international degree' page.
+   'Another subject' goes to ineligible_international_subject #}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/schools/prototype_upload_flow" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="/schools/international_degree_subject">
+
+      {{ govukRadios({
+        name: "intDegreeSubject",
+        fieldset: {
+          legend: {
+            text: "What subject is your international degree in?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "Choose the main subject area of your degree." },
+        items: [
+          { value: "Chemistry", text: "Chemistry" },
+          { value: "Computing", text: "Computing" },
+          { value: "Maths", text: "Maths" },
+          { value: "Physics", text: "Physics" },
+          { divider: "or" },
+          { value: "Another subject", text: "Another subject" }
+        ],
+        value: data['intDegreeSubject']
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+  </div>
+</div>
+{% endblock %}

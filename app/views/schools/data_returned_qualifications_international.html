@@ -14,7 +14,7 @@
 {% block pageBeforeContent %}
   {{ govukBackLink({
     text: "Back",
-    href: "/schools/prototype_upload_flow"
+    href: "/schools/international_degree_subject" if singleUpload else "/schools/prototype_upload_flow"
   }) }}
 {% endblock %}
 

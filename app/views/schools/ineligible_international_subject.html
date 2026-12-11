@@ -1,0 +1,32 @@
+{% extends "layouts/main_schools.html" %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+
+{% set pageName = "You are not eligible for this payment" %}
+
+{# Unhappy path: international degree is not in chemistry, computing, maths or physics #}
+
+{% block pageBeforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/schools/international_degree_subject" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">You are not eligible for this payment</h1>
+
+    <p class="govuk-body">You are not eligible for a targeted retention incentive payment because your international degree is not in an eligible subject.</p>
+
+    <p class="govuk-body">To be eligible, your degree must be in one of these subjects:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>chemistry</li>
+      <li>computing</li>
+      <li>maths</li>
+      <li>physics</li>
+    </ul>
+
+    <p class="govuk-body">For more information, check the eligibility criteria for <a class="govuk-link govuk-link--no-visited-state" href="/schools/guidance#qualifications">targeted retention incentive payments for school teachers</a>.</p>
+
+  </div>
+</div>
+{% endblock %}
