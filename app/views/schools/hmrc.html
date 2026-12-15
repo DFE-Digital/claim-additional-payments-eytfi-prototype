@@ -62,6 +62,11 @@
             value: "bad",
             text: "error or bad match journey - HMRC records do not match the school you selected",
             checked: data.hmrcJourney == "bad"
+          },
+          {
+            value: "current",
+            text: "current claim window - skip the HMRC check and document upload, go straight to 'You may be eligible'",
+            checked: data.hmrcJourney == "current"
           }
         ]
       }) }}

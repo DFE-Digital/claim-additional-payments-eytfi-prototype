@@ -674,6 +674,14 @@ router.get('/schools/start', function (req, res) {
     req.session.dataType = req.query.dataType
   }
 
+  // /schools/start?claim=current skips the HMRC check and document upload for the rest of the journey.
+  // Visiting /schools/start without it turns this off again.
+  if (req.query.claim === 'current') {
+    req.session.data.claim = 'current'
+  } else {
+    delete req.session.data.claim
+  }
+
   res.render('schools/start')
 })
 
@@ -862,9 +870,27 @@ router.post('/schools/data_returned', (req, res) => {
 
 })
 
+// Current claim window (from /schools/start?claim=current): skip the HMRC page entirely
+router.get('/schools/hmrc', (req, res, next) => {
+  if (req.session.data.claim === 'current') {
+    req.session.data.hmrcJourney = 'current'
+    req.session.data.success = ''
+    req.session.data.successText = ''
+    return res.redirect('/schools/accept-payment')
+  }
+  next()
+})
+
 router.post('/schools/hmrc', (req, res) => {
 
   var hmrcJourney = req.session.data.hmrcJourney
+
+  if (hmrcJourney == 'current') {
+    // Current claim window: no HMRC check or document upload
+    req.session.data.success = ''
+    req.session.data.successText = ''
+    return res.redirect('accept-payment')
+  }
 
   if (hmrcJourney == 'error') {
     return res.redirect('hmrc_error')
