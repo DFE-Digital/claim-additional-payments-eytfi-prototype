@@ -22,25 +22,24 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <span class="govuk-caption-l">Your qualifications</span>
-    <h1 class="govuk-heading-xl">Add an international degree</h1>
+    <h1 class="govuk-heading-xl">Add an international qualification</h1>
 
     {% if singleUpload %}
-      <p class="govuk-body">Tell us about your degree from a university outside the UK. You’ll need to upload your degree certificate so we can check it as part of your claim.</p>
+      <p class="govuk-body">Tell us about your qualification from outside the UK. You’ll need to upload your qualification certificate so we can check it as part of your claim.</p>
     {% else %}
-      <p class="govuk-body">Tell us about your degree from a university outside the UK.</p>
+      <p class="govuk-body">Tell us about your qualification from outside the UK.</p>
 
       <p class="govuk-body">On the next pages, you’ll need to upload:</p>
       <ul class="govuk-list govuk-list--bullet">
-        <li>your degree certificate</li>
-        <li>your UK ENIC Statement of Comparability, which shows how your degree compares to a UK degree</li>
+        <li>your qualification certificate</li>
+        <li>your UK ENIC Statement of Comparability, which shows how your qualification compares to a UK qualification</li>
       </ul>
     {% endif %}
 
     <form method="post" action="/schools/data_returned_qualifications_international" novalidate>
 
       {{ govukInput({
-        label: { text: "University", classes: "govuk-label--s" },
+        label: { text: "University or awarding body", classes: "govuk-label--s" },
         id: "intOrganisation",
         name: "intOrganisation",
         value: data['intOrganisation']
@@ -55,7 +54,7 @@
       }) }}
 
       {{ govukInput({
-        label: { text: "Degree name", classes: "govuk-label--s" },
+        label: { text: "Qualification name", classes: "govuk-label--s" },
         hint: { text: "For example, Bachelor of Science" },
         id: "intQualification",
         name: "intQualification",
@@ -89,7 +88,7 @@
         id: "intAwarded",
         namePrefix: "intAwarded",
         fieldset: {
-          legend: { text: "When was your degree awarded?", classes: "govuk-fieldset__legend--s" }
+          legend: { text: "When was your qualification awarded?", classes: "govuk-fieldset__legend--s" }
         },
         hint: { text: "For example, 6 2019" },
         items: [
@@ -99,9 +98,9 @@
       }) }}
 
       {% if singleUpload %}
-        <h2 class="govuk-heading-m govuk-!-margin-top-8">Upload your degree certificate</h2>
+        <h2 class="govuk-heading-m govuk-!-margin-top-8">Upload your qualification certificate</h2>
 
-        <p class="govuk-body">Upload a copy of your degree certificate. If it is not in English, also upload a certified translation.</p>
+        <p class="govuk-body">Upload a copy of your qualification certificate. If it is not in English, also upload a certified translation.</p>
 
         {{ govukFileUpload({
           id: "intCertificate",
