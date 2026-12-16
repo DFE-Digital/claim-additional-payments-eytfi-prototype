@@ -22,19 +22,19 @@
         name: "intDegreeSubject",
         fieldset: {
           legend: {
-            text: "What subject is your international qualification in?",
+            text: "What subject is your qualification from outside the UK in? ",
             isPageHeading: true,
             classes: "govuk-fieldset__legend--l"
           }
         },
-        hint: { text: "Choose the main subject area of your qualification." },
+        hint: { text: "Only qualifications in these subjects are eligible for the payment. Select one option." },
         items: [
           { value: "Chemistry", text: "Chemistry" },
           { value: "Computing", text: "Computing" },
           { value: "Maths", text: "Maths" },
           { value: "Physics", text: "Physics" },
           { divider: "or" },
-          { value: "Another subject", text: "Another subject" }
+          { value: "Another subject", text: "My qualification is not in an eligible subject" }
         ],
         value: data['intDegreeSubject']
       }) }}
