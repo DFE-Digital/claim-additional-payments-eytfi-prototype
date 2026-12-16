@@ -1731,7 +1731,7 @@ router.post('/fe/teaching_qualification', (req, res) => {
 
   var teaching_qualification = req.session.data.teaching_qualification
 
-  if (teaching_qualification == 'no') {
+  if (teaching_qualification == 'no' || teaching_qualification == 'No, and I do not plan to enrol on one in the next 12 months') {
     return res.redirect('ineligible_qualification')
   }
 
@@ -1754,6 +1754,8 @@ router.post('/fe/contract', (req, res) => {
     return res.redirect('contract_variable')
   } else if (contract == 'Permanent') {
     return res.redirect('contract_permanent')
+  } else if (contract == 'I do not have a direct contract of employment with Nottingham College') {
+    return res.redirect('ineligible_contract')
   }
   else{
    // return res.redirect('ineligible_contract')

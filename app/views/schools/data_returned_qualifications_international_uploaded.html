@@ -39,10 +39,11 @@
         name: "isCertificateCorrect",
         fieldset: {
           legend: {
-            text: "Does this file show your name, your qualification subject and the date it was awarded?",
+            text: "Does this file show all of the below?",
             classes: "govuk-fieldset__legend--m"
           }
         },
+        hint: { html: '<ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0"><li>your name</li><li>the subject your qualification is in</li><li>the date your qualification was awarded</li></ul>' },
         items: [
           { value: "yes", text: "Yes, add this file" },
           { value: "no", text: "No, I want to choose a different file" }
