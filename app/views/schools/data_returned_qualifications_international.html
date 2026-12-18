@@ -38,20 +38,6 @@
 
     <form method="post" action="/schools/data_returned_qualifications_international" novalidate>
 
-      {{ govukInput({
-        label: { text: "University or awarding body", classes: "govuk-label--s" },
-        id: "intOrganisation",
-        name: "intOrganisation",
-        value: data['intOrganisation']
-      }) }}
-
-      {{ govukInput({
-        label: { text: "Country", classes: "govuk-label--s" },
-        id: "intCountry",
-        name: "intCountry",
-        classes: "govuk-!-width-two-thirds",
-        value: data['intCountry']
-      }) }}
 
       {{ govukInput({
         label: { text: "Qualification name", classes: "govuk-label--s" },
@@ -76,6 +62,15 @@
         name: "intSubject",
         value: data['intSubject']
       }) }}
+
+      {{ govukInput({
+        label: { text: "Country", classes: "govuk-label--s" },
+        id: "intCountry",
+        name: "intCountry",
+        classes: "govuk-!-width-two-thirds",
+        value: data['intCountry']
+      }) }}
+
 
       {{ govukInput({
         label: { text: "Grade", classes: "govuk-label--s" },

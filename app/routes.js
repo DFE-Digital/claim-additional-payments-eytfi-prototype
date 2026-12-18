@@ -216,7 +216,7 @@ const providerClaimantAnswers = {
     performance: 'Yes',
     hours: '20 hours or more per week',
     age: 'Yes',
-    subjects: ['Physics'],
+    subjects: ['Building and construction', 'Physics'],
     subject: 'Yes',
     employment: 'Yes'
   },
@@ -225,7 +225,7 @@ const providerClaimantAnswers = {
     performance: 'Yes',
     hours: '20 hours or more per week',
     age: 'Yes',
-    subjects: ['Physics'],
+    subjects: ['Building and construction', 'Physics'],
     subject: 'Yes',
     employment: 'Yes'
   },
@@ -234,18 +234,21 @@ const providerClaimantAnswers = {
     performance: 'Yes',
     hours: '20 hours or more per week',
     age: 'Yes',
-    subjects: ['Physics'],
+    subjects: ['Building and construction', 'Physics'],
     subject: 'Yes',
     employment: 'Yes'
   }
 }
 
 // The courses each claimant listed, by subject. The provider confirms these on subject_area.
+// A subject with no list here shows every eligible course for that subject (from app/data/fe-subject-courses.js),
+// like the staging service. Example matches staging: all building and construction courses, plus 2 physics courses.
+const exampleClaimCourses = { Physics: ['A or AS level physics', 'GCSE physics'] }
 const providerClaimCourses = {
-  'John Doe': { Physics: ['GCSE physics'] },
-  'Lorena Wood': { Physics: ['GCSE physics'] },
-  'Joshua Deets': { Physics: ['GCSE physics'] },
-  'Clara Allen': { Physics: ['GCSE physics'] }
+  'John Doe': exampleClaimCourses,
+  'Lorena Wood': exampleClaimCourses,
+  'Joshua Deets': exampleClaimCourses,
+  'Clara Allen': exampleClaimCourses
 }
 
 // Current saved answer for each provider question (lists for checkbox questions)
@@ -326,9 +329,10 @@ router.use('/fe/provider', function (req, res, next) {
   }
 
   // Courses the claimant listed, for the subjects currently selected (subject_area and check pages)
-  const claimCourses = providerClaimCourses[data.claimant] || {}
-  const subjects = (current.subjects && current.subjects.length) ? current.subjects : Object.keys(claimCourses)
-  res.locals.providerCourses = subjects.filter(s => s !== 'none').map(s => ({ subject: s, courses: claimCourses[s] || [] }))
+  const claimCourses = providerClaimCourses[data.claimant] || exampleClaimCourses
+  const subjects = (current.subjects && current.subjects.length) ? current.subjects : ['Building and construction', 'Physics']
+  const allCourses = s => ((require('./data/fe-subject-courses')[s] || {}).courses || []).map(c => typeof c === 'string' ? c : c.html)
+  res.locals.providerCourses = subjects.filter(s => s !== 'none').map(s => ({ subject: s, courses: claimCourses[s] || allCourses(s) }))
   res.locals.providerCoursesText = res.locals.providerCourses.flatMap(s => s.courses)
 
   next()
